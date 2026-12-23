@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>TLS 1.3 ve İstemci Kimlik Doğrulamalı Flower FL-IDS Raporu</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 13mm 14mm 14mm 14mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+      font-size: 9.4pt;
+      line-height: 1.38;
+      color: #1f2937;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+      background: #ffffff;
+    }
+    .cover-header {
+      border-bottom: 3px solid #1e3a8a;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .cover-kicker {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #1e3a8a;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    h1 {
+      font-size: 17.5pt;
+      line-height: 1.25;
+      color: #0f172a;
+      margin: 4px 0 10px 0;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px 16px;
+      font-size: 9.2pt;
+      color: #374151;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 12px;
+    }
+    .abstract-box {
+      background: #eff6ff;
+      border-left: 4px solid #1d4ed8;
+      padding: 10px 14px;
+      margin: 14px 0 18px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 9.7pt;
+    }
+    h2 {
+      font-size: 12pt;
+      color: #1e3a8a;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 2px;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 10.1pt;
+      color: #0f172a;
+      margin-top: 9px;
+      margin-bottom: 4px;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 6px 0; text-align: justify; }
+    ul, ol { margin: 3px 0 7px 0; padding-left: 18px; }
+    li { margin-bottom: 3px; }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.8pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #0f172a;
+    }
+    pre.diagram {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 7.8pt;
+      line-height: 1.32;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      page-break-inside: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 8.5pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #1e3a8a;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .figure {
+      margin: 12px 0 14px 0;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+    }
+    .caption {
+      font-size: 8.8pt;
+      color: #475569;
+      margin-top: 5px;
+      font-style: italic;
+    }
+    .cm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 10px 0 6px 0;
+      page-break-inside: avoid;
+    }
+    .cm-grid img {
+      width: 100%;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+    }
+    .rq-card {
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0f766e;
+      border-radius: 0 6px 6px 0;
+      padding: 6px 10px;
+      margin-bottom: 7px;
+      background: #fcfdfd;
+      page-break-inside: avoid;
+    }
+    .rq-title {
+      font-weight: 700;
+      color: #0f766e;
+      margin-bottom: 3px;
+      font-size: 9.5pt;
+    }
+    .page-break { page-break-before: always; }
+    .badge-pass {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 8pt;
+    }
+    @media print {
+      body { padding: 0; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cover-header">
+    <div class="cover-kicker">Bilgisayar Güvenliği Temelleri &middot; Dönem Projesi Raporu</div>
+    <h1>TLS 1.3 ve İstemci Kimlik Doğrulamalı Flower Federe Öğrenme Tabanlı Saldırı Tespit Sistemi (CICIoT2023)</h1>
+    <div class="meta-grid">
+      <div><strong>Veri Seti:</strong> CICIoT2023 Ortak Örneklemi (50.000 kayıt, 39 özellik)</div>
+      <div><strong>Çerçeve:</strong> Flower <code>1.44.0</code> (Gerçek gRPC Soketleri)</div>
+      <div><strong>Model &amp; Altyapı:</strong> PyTorch <code>2.16.0+cpu</code>, Python <code>3.14.6</code></div>
+      <div><strong>Tarih:</strong> Aralık 2026 &middot; Tohumlar: <code>[42, 43, 44]</code></div>
+    </div>
+  </div>
+
+  <div class="abstract-box">
+    <strong>Özet:</strong> Bu çalışmada, IoT ağ trafiğindeki siber saldırıları ham veriyi merkeze taşımadan tespit eden, <strong>Flower 1.44.0</strong> üzerinde 1 koordinatör sunucu ve 4 bağımsız istemci sürecinden oluşan bir Federe Öğrenme Tabanlı Saldırı Tespit Sistemi (FL-IDS) geliştirilmiştir. İletişim güvenliği yerel Kök CA altında <strong>TLS 1.3</strong> (<code>TLS_CHACHA20_POLY1305_SHA256</code>) şifrelemesi ve <strong>ECDSA P-384</strong> asimetrik istemci kimlik doğrulamasıyla (canlı iptal destekli <code>authorized_keys.txt</code>, zaman damgası ve <code>nonce</code>) sağlanmıştır. CICIoT2023 ortak veri seti üzerinde yürütülen <strong>E1–E6</strong> deney matrisi (temiz savunma <code>E6-0%</code> dahil 3 tohumla toplam 27 TLS+Auth koşusu) sonucunda: (1) TLS+Auth korumalı IID federe eğitim (<strong>E3</strong>, <code>F1=0.9902±0.0002</code>) merkezi taban çizgisine (<strong>E1</strong>, <code>F1=0.9905</code>, <code>4,62 s</code>) yalnızca <code>+%1,5</code> ağ yüküyle kayıpsız ulaşmış; (2) Non-IID dağılım (<strong>E4</strong>) erken turlarda yakınsamayı yavaşlatmış; (3) yetkili 1 numaralı istemcinin %30/%60/%100 <em>Saldırı&rarr;Normal</em> etiket çevirme saldırısı (<strong>E5</strong>, FedAvg) Test BCE Loss değerini 1. turda <code>0.064</code>&rsquo;ten <code>0.172</code>&rsquo;ye, 10. turda <code>0.0417</code>&rsquo;den <code>0.0507</code>&rsquo;ye bozup Attack Recall&rsquo;ı tohum değişkenliğinin (<code>std=0.0000</code>) üzerinde bir farkla <code>0.9808</code>&rsquo;e düşürmüş; (4) <strong>Coordinate-wise Median</strong> savunması (<strong>E6</strong>) temiz veride (<code>E6-0%</code>, <code>F1=0.9901±0.0002</code>, <code>9,48 s</code>) kayda değer başarı kaybı yaratmamış, saldırı altında ise zehirli istemcinin ~8&times; uzak güncellemelerini eleyerek tüm oranlarda <code>Attack Recall=0.9816±0.0000</code> ve <code>Test Loss=0.0413</code> değerlerini ek süre maliyeti olmadan korumuştur.
+  </div>
+
+  <h2>1. Giriş ve Sistem Mimarisi</h2>
+  <p>IoT ortamlarında yüksek hacimli DDoS, DoS, Mirai, Recon ve Spoofing saldırılarının tespiti için merkezi makine öğrenmesi yaklaşımları tüm ağ kayıtlarının tek noktada toplanmasını gerektirir. Federe Öğrenme (FL), ham veriyi uç düğümlerde tutarak yalnızca model parametrelerini paylaşır; ancak bu mimari <em>ağ dinleme/MITM</em>, <em>yetkisiz düğüm sızması</em> ve <em>iç aktör kaynaklı veri/model zehirleme</em> tehditlerine karşı çok katmanlı güvenlik gerektirir.</p>
+
+  <h3>1.1. Çoklu Süreçli Gerçek Soket Mimarisi</h3>
+  <p>Sistem Flower simülasyon API&rsquo;si kullanmadan, <code>src/fl_server.py</code> (1 koordinatör sunucu) ve <code>src/fl_client.py</code> (4 bağımsız işletim sistemi süreci) aracılığıyla gerçek TCP/gRPC soketleri (<code>127.0.0.1</code>) üzerinde çalışır:</p>
+
+<pre class="diagram">+---------------------------------------------------------------------------------+
+|                         YEREL KÖK CA (certs_and_keys/)                          |
+|  ca.crt / ca.key  ---&gt;  server.crt / server.key (SAN: localhost, 127.0.0.1)     |
+|  authorized_keys.txt  [client1.pub, client2.pub, client3.pub, client4.pub]      |
++---------------------------------------------------------------------------------+
+                                        |
+                                        v
++---------------------------------------------------------------------------------+
+|                KOORDİNATÖR SUNUCU (src/fl_server.py — gRPC/TLS)                 |
+|  * Yalnızca sunucuda tutulan veri: data/processed/val.npz (5.000)               |
+|                                    data/processed/test.npz (5.000)              |
+|  * ServerAuthInterceptor: TLS 1.3 + ECDSA P-384 imza + timestamp + nonce        |
+|                           + canlı yenilenen authorized_keys.txt kontrolü        |
+|  * Strateji: FedAvg (E2-E5) veya Coordinate-wise Median (E6, src/defenses.py)   |
++---------------------------------------------------------------------------------+
+       ^                    ^                    ^                    ^
+       | TLS 1.3 +          | TLS 1.3 +          | TLS 1.3 +          | TLS 1.3 +
+       | ECDSA P-384        | ECDSA P-384        | ECDSA P-384        | ECDSA P-384
+       v                    v                    v                    v
++--------------+     +--------------+     +--------------+     +--------------+
+|  İstemci 1   |     |  İstemci 2   |     |  İstemci 3   |     |  İstemci 4   |
+| 10.000 kayıt |     | 10.000 kayıt |     | 10.000 kayıt |     | 10.000 kayıt |
+| client1.key  |     | client2.key  |     | client3.key  |     | client4.key  |
+| (E5/E6: flip)|     |   (dürüst)   |     |   (dürüst)   |     |   (dürüst)   |
++--------------+     +--------------+     +--------------+     +--------------+
+                                   X  (REDDEDİLİR: UNAUTHENTICATED)
+                          +----------------------+
+                          | İstemci 5 (Kayıtsız) |
+                          | client5_unregistered |
+                          +----------------------+
+</pre>
+
+  <h3>1.2. Model, Eğitim ve Güvenlik Katmanı</h3>
+  <ul>
+    <li><strong>MLP Modeli (<code>src/model.py</code>):</strong> <code>Input(39) &rarr; Linear(64) &rarr; ReLU &rarr; Linear(32) &rarr; ReLU &rarr; Linear(1 logit)</code> (4.673 parametre). Kayıp fonksiyonu <code>BCEWithLogitsLoss</code>, karar kuralı <code>sigmoid(logit) &ge; 0.5 &rarr; Saldırı (1)</code>, eniyileyici <code>Adam</code> (<code>lr=0.001</code>, <code>batch_size=128</code>, <code>fed_rounds=10</code>, <code>local_epochs=1</code>, <code>centralized_epochs=10</code>).</li>
+    <li><strong>Taşıma Güvenliği (TLS 1.3):</strong> Sunucu <code>server.crt</code>/<code>server.key</code> (SAN=<code>DNS:localhost, IP:127.0.0.1</code>) kullanır; istemciler <code>grpc.ssl_channel_credentials(root_certificates=ca.crt)</code> ile zorunlu sertifika ve alan adı doğrulaması yapar.</li>
+    <li><strong>İstemci Kimlik Doğrulaması (<code>src/fl_auth.py</code>):</strong> Flower&rsquo;ın <code>flwr.supercore.primitives.asymmetric</code> (ECDSA-SHA256, NIST P-384 / <code>SECP384R1</code>) primitifleriyle her gRPC oturumunda <code>timestamp|nonce|public_key_b64</code> imzalanır. Sunucu tarafındaki <code>ServerAuthInterceptor</code> ±300s zaman penceresini, <code>nonce</code> tekilliğini, canlı yenilenen <code>authorized_keys.txt</code> üyeliğini ve ECDSA imzasını doğrulamazsa oturumu <code>UNAUTHENTICATED</code> ile keser.</li>
+  </ul>
+
+  <h2>2. Tehdit Modeli ve Varsayımlar</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Tehdit Aktörü</th>
+        <th>Saldırı Hedefi</th>
+        <th>Uygulanan Savunma</th>
+        <th>Kalan Sınır / Risk</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Pasif Ağ Dinleyicisi</strong></td>
+        <td>Şifresiz gRPC model güncellemelerini ve üstbilgileri okuma</td>
+        <td>TLS 1.3 (<code>TLS_CHACHA20_POLY1305_SHA256</code>) şifreleme</td>
+        <td>Paket zamanlama ve boyut metadata&rsquo;sı gözlemlenebilir</td>
+      </tr>
+      <tr>
+        <td><strong>Aktif MITM / Sahte Sunucu</strong></td>
+        <td>Sahte/kendi imzalı sertifikayla sunucuyu taklit veya trafik değiştirme</td>
+        <td>Kök CA (<code>ca.crt</code>) + SAN doğrulaması (kapatılamaz)</td>
+        <td><code>ca.key</code> güvenliğine bağlıdır</td>
+      </tr>
+      <tr>
+        <td><strong>Yetkisiz / İptal Düğüm</strong></td>
+        <td>Kayıtsız 5. istemci, yanlış özel anahtar veya iptal edilmiş anahtarla katılım</td>
+        <td>ECDSA P-384 imza + <code>authorized_keys.txt</code> + <code>nonce</code></td>
+        <td>İçerideki yetkili düğümün veri dürüstlüğünü doğrulayamaz</td>
+      </tr>
+      <tr>
+        <td><strong>Yetkili İç Aktör (Byzantine)</strong></td>
+        <td>Geçerli <code>client1</code> anahtarıyla yerel saldırı etiketlerini Normal&rsquo;e çevirme</td>
+        <td>Coordinate-wise Median (<code>src/defenses.py</code>)</td>
+        <td>Kötü niyetli oran &ge; %50 olduğunda veya aşırı Non-IID&rsquo;de zayıflar</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Sunucu Değerlendirme Varsayımı:</strong> Ortak veri paketi kuralları gereği <code>val.csv</code> (5.000) ve <code>test.csv</code> (5.000) yalnızca güvenilir koordinatör sunucuda tutulur, istemcilere dağıtılmaz ve eğitimde kullanılmaz. İzleme için <code>val.csv</code>, nihai ölçüm için <code>test.csv</code> kullanılır; gerçek dağıtık üretim ortamlarında temiz sunucu doğrulama verisi bulunmayabileceği tehdit modelinde açık varsayım olarak belirtilmiştir.</p>
+
+  <h2>3. Veri Seti, Bölümleme ve Veri Sızıntısı (Data Leakage) Tartışması</h2>
+  <p>CICIoT2023 resmî <code>MERGED_CSV</code> kaynağından <code>seed=42</code> ile oluşturulan <code>FL_TLS_Ortak_Veri_v1</code> paketi (50.000 benzersiz kayıt: 25.000 Normal, 25.000 Saldırı; 33 saldırı türü) <code>SHA256SUMS.txt</code> ile doğrulanmış ve bölme bozulmadan kullanılmıştır: <code>train.csv</code> 40.000 (%80), <code>val.csv</code> 5.000 (%10), <code>test.csv</code> 5.000 (%10). Yalnızca 39 özellik girdi olarak verilmiş; <code>sample_id</code>, <code>attack_type</code> ve <code>label</code> dışlanmıştır.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="num">İstemci</th>
+        <th class="num">IID Normal (0)</th>
+        <th class="num">IID Saldırı (1)</th>
+        <th class="num">IID Toplam</th>
+        <th class="num">Non-IID Normal (0)</th>
+        <th class="num">Non-IID Saldırı (1)</th>
+        <th class="num">Non-IID Toplam</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">1</td><td class="num">5.000 (%50)</td><td class="num">5.000 (%50)</td><td class="num">10.000</td><td class="num">2.000 (%20)</td><td class="num">8.000 (%80)</td><td class="num">10.000</td></tr>
+      <tr><td class="num">2</td><td class="num">5.000 (%50)</td><td class="num">5.000 (%50)</td><td class="num">10.000</td><td class="num">4.000 (%40)</td><td class="num">6.000 (%60)</td><td class="num">10.000</td></tr>
+      <tr><td class="num">3</td><td class="num">5.000 (%50)</td><td class="num">5.000 (%50)</td><td class="num">10.000</td><td class="num">6.000 (%60)</td><td class="num">4.000 (%40)</td><td class="num">10.000</td></tr>
+      <tr><td class="num">4</td><td class="num">5.000 (%50)</td><td class="num">5.000 (%50)</td><td class="num">10.000</td><td class="num">8.000 (%80)</td><td class="num">2.000 (%20)</td><td class="num">10.000</td></tr>
+      <tr><td class="num"><strong>Toplam</strong></td><td class="num"><strong>20.000</strong></td><td class="num"><strong>20.000</strong></td><td class="num"><strong>40.000</strong></td><td class="num"><strong>20.000</strong></td><td class="num"><strong>20.000</strong></td><td class="num"><strong>40.000</strong></td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Veri Sızıntısı (Data Leakage) Analizi:</strong> Z-skor ölçekleme parametreleri (<code>mean</code>, <code>scale</code>, <code>ddof=0</code>) yalnızca <code>train.csv</code>&rsquo;den çıkarılıp <code>config/scaler_params.json</code> dosyasına kaydedilmiş ve <code>val</code>/<code>test</code> setlerine yeniden hesaplanmadan uygulanmıştır; böylece doğrulama/test bilgisinin eğitime sızması engellenmiştir. Gerçek federe kurulumlarda ham veri paylaşılmadan küresel ortalama/varyans, istemcilerin yalnızca yeterli istatistikleri (<em>n<sub>k</sub></em>, &Sigma;<em>x</em>, &Sigma;<em>x</em><sup>2</sup>) güvenli toplama altında paylaşmasıyla hesaplanabilir; ancak <code>Telnet</code>, <code>SMTP</code>, <code>IRC</code> gibi seyrek sütunlarda bu istatistikler özellik çıkarımı (property inference) veya ölçekleme zehirlemesi riski doğurabilir. Örneklemde eşdeğer değer taşıyan <code>IPv</code>/<code>LLC</code> ve <code>AVG</code>/<code>Tot size</code> sütunları deneyler arası tutarlılık amacıyla korunmuştur.</p>
+
+  <h2>4. Donanım ve Yazılım Ortamı</h2>
+  <table>
+    <thead>
+      <tr><th>Bileşen</th><th>Özellik / Sabitlenen Sürüm</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>İşletim Sistemi &amp; Mimari</strong></td><td>Windows 11 (<code>Windows-11-10.0.26300-SP0</code>, AMD64)</td></tr>
+      <tr><td><strong>Donanım</strong></td><td>AMD64 Family 25 Model 68 (16 mantıksal CPU çekirdeği, CPU eğitimi), 15,2 GB RAM</td></tr>
+      <tr><td><strong>Python &amp; Yalıtım</strong></td><td><code>Python 3.14.6</code>, proje içi <code>venv</code> (<code>requirements.txt</code>: 77 kilitli paket)</td></tr>
+      <tr><td><strong>Federe Öğrenme &amp; Kriptografi</strong></td><td><code>flwr==1.44.0</code>, <code>grpcio==1.86.1</code>, <code>cryptography==50.0.2</code></td></tr>
+      <tr><td><strong>Derin Öğrenme &amp; Bilimsel</strong></td><td><code>torch==2.16.0+cpu</code>, <code>scikit-learn==1.10.0</code>, <code>pandas==3.1.2</code>, <code>numpy==2.5.5</code>, <code>matplotlib==3.11.2</code>, <code>seaborn==0.13.2</code>, <code>PyYAML==6.0.5</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Ağ Güvenliği, Protokol Analizi ve Kimlik Doğrulama Kanıtları</h2>
+  <h3>5.1. Wireshark/tshark Paket Analizi, Protokol Kodlaması ve Veri Hacmi (<code>evidence/pcaps/</code>)</h3>
+  <ul>
+    <li><strong>Protokol Kodlama Analizi (E2 — <code>e2_unencrypted.pcapng</code>):</strong> Flower gRPC akışını <strong>HTTP/2 ikili çerçeveleri</strong> içinde <strong>Protocol Buffers</strong> (<code>transport.proto</code>) ile kodlar; dolayısıyla ham <code>float32</code> ağırlık tensörleri insan gözüyle okunabilir metin değildir, ancak bu şifreli olduğu anlamına gelmez. Wireshark/<code>tshark</code> üzerinde <code>8080</code> portuna <strong><code>Decode As &rarr; HTTP2</code></strong> uygulandığında <strong>184 HTTP/2</strong> ve <strong>84 gRPC/Protobuf</strong> çerçevesi (<code>/flwr.proto.FlowerService/Join</code>) anahtarsız doğrudan çözümlenebilmektedir.</li>
+    <li><strong>TLS 1.3 Kriptografik Kanıtı (E3 — <code>e3_tls_encrypted.pcapng.lz4</code>):</strong> Şifrelemenin kanıtı içeriğin okunamaz olması değil, <strong><code>Decode As &rarr; TLS</code></strong> çözümlemesinde görülen protokol katmanıdır: 4 istemci akışında (<code>50175/50178/50180/50182 &rarr; 8080</code>) <strong>4 <code>Client Hello</code></strong>, <strong>4 <code>Server Hello + Change Cipher Spec</code></strong> el sıkışması ve ardından <strong>233 AEAD-şifreli <code>TLSv1.3 Application Data</code></strong> (<code>TLS_CHACHA20_POLY1305_SHA256</code>) kaydı doğrulanmıştır.</li>
+    <li><strong>Gönderilen / Alınan Veri Miktarı ve Ölçüm Yöntemi:</strong> Teorik parametre yükü <code>4.673 &times; 4 B = 18,69 KB/model</code> &rarr; 10 tur &times; 4 istemci &times; 2 yön = <strong><code>1,495 MB</code></strong>&rsquo;dir. Gerçek tel seviyesi ölçüm <code>tshark -r &lt;pcap&gt; -q -z conv,tcp,tcp.port==8080</code> ile yapılmıştır: <strong>E2</strong> istemci başına <code>~200 KB</code> gönderilen (<code>C&rarr;S</code>) + <code>~199 KB</code> alınan (<code>S&rarr;C</code>), toplam <strong><code>1,60 MB</code></strong> (<code>606</code> çerçeve; <code>788,5 KB</code> C&rarr;S + <code>786,7 KB</code> S&rarr;C TCP yükü; HTTP/2+Protobuf eki <code>~%5,3</code>). <strong>E3 TLS 1.3 + Auth</strong> istemci başına <code>~202 KB</code> gönderilen + <code>~203 KB</code> alınan, toplam <strong><code>1,62 MB</code></strong> (TLS el sıkışması, X.509 sertifika, AEAD etiketleri ve ECDSA başlıkları için yalnızca <code>~+24 KB</code> / <strong><code>+%1,5</code></strong> ek ağ yükü).</li>
+  </ul>
+
+  <h3>5.2. Sertifika, İstemci Kimlik Doğrulama Logları ve Anahtar Yönetimi (<code>evidence/logs/</code>)</h3>
+  <p><strong>Anahtar Saklama ve İşlev Ayrımı:</strong> Özel anahtarlar (<code>ca.key</code>, <code>server.key</code>, <code>client1..4.key</code>) koda gömülmemiş, <code>certs_and_keys/</code> altında yalıtılarak <code>.gitignore</code> ve <code>check_submission.py</code> ile teslimden dışlanmıştır (üretimde HSM/KMS + <code>0600</code> izinleri). Yalnızca açık anahtarları barındıran <code>authorized_keys.txt</code> sunucuda yönetici yazma korumasıyla tutulur ve canlı <code>mtime</code> yenilemesiyle anlık iptal sağlar. <strong>TLS</strong> aktarım gizliliğini, bütünlüğünü ve <em>sunucu</em> kimliğini korurken; <strong>istemci kimlik doğrulaması</strong> <em>istemci</em> kimliğini, yetkilendirmeyi, <code>nonce</code>/timestamp ile tekrar korumasını ve iptali uygular.</p>
+  <table>
+    <thead>
+      <tr><th>Kanıt Dosyası</th><th>Test Senaryosu</th><th>Gözlenen Çıktı / Durum</th><th>Sonuç</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>tls_invalid_cert.log</code></td>
+        <td>Sahte CA ile imzalı <code>untrusted_server.crt</code> reddi</td>
+        <td><code>StatusCode.UNAVAILABLE</code> — <code>OPENSSL_internal:CERTIFICATE_VERIFY_FAILED</code></td>
+        <td><span class="badge-pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><code>auth_4_positive.log</code></td>
+        <td>4 yetkili istemcinin (<code>client1..4</code>) TLS+Auth oturumu</td>
+        <td><code>TLSv1.3</code> (<code>TLS_CHACHA20_POLY1305_SHA256</code>); 4/4 <code>[ServerAuth] ALLOW</code>, Tur 1 <code>ExitCode=0</code></td>
+        <td><span class="badge-pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><code>auth_3_negative.log</code> (i)</td>
+        <td>Kayıtsız 5. istemci (<code>client5_unregistered.key</code>)</td>
+        <td><code>StatusCode.UNAUTHENTICATED</code> — <code>reason=unregistered_or_revoked_key</code></td>
+        <td><span class="badge-pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><code>auth_3_negative.log</code> (ii)</td>
+        <td>Yanlış özel anahtar (<code>client1.pub</code> + <code>client5_unregistered.key</code>)</td>
+        <td><code>StatusCode.UNAUTHENTICATED</code> — <code>reason=invalid_ecdsa_signature</code></td>
+        <td><span class="badge-pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><code>auth_3_negative.log</code> (iii)</td>
+        <td>Yetkisi canlı kaldırılan <code>client4</code> (revoked)</td>
+        <td><code>StatusCode.UNAUTHENTICATED</code> — <code>reason=unregistered_or_revoked_key</code></td>
+        <td><span class="badge-pass">PASS</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+  <h2>6. E1–E6 Deney Sonuçları ve Analizi</h2>
+  <p>E1 ve E2 taban çizgileri <code>seed=42</code> ile, E3–E6 matrisindeki tüm TLS+Auth deneyleri (temiz savunma <code>E6-0%</code> dahil) ise <code>seeds=[42, 43, 44]</code> ile çalıştırılmış (toplam 27 federe TLS+Auth koşusu) ve sonuçlar <code>results/summary_metrics.csv</code> dosyasında toplanmıştır:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Deney</th>
+        <th>Dağılım &amp; Güvenlik</th>
+        <th class="num">Zehirleme</th>
+        <th>Strateji</th>
+        <th class="num">n</th>
+        <th class="num">Accuracy</th>
+        <th class="num">Precision</th>
+        <th class="num">Attack Recall</th>
+        <th class="num">F1-score</th>
+        <th class="num">FPR</th>
+        <th class="num">Süre (s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>E1</strong></td><td>Merkezi</td><td class="num">%0</td><td>Merkezi</td><td class="num">1</td><td class="num">0.9906 ± 0.0000</td><td class="num">0.9992 ± 0.0000</td><td class="num">0.9820 ± 0.0000</td><td class="num">0.9905 ± 0.0000</td><td class="num">0.0008 ± 0.0000</td><td class="num">4.62 ± 0.00</td></tr>
+      <tr><td><strong>E2</strong></td><td>IID · Şifresiz</td><td class="num">%0</td><td>FedAvg</td><td class="num">1</td><td class="num">0.9904 ± 0.0000</td><td class="num">0.9992 ± 0.0000</td><td class="num">0.9816 ± 0.0000</td><td class="num">0.9903 ± 0.0000</td><td class="num">0.0008 ± 0.0000</td><td class="num">12.09 ± 0.00</td></tr>
+      <tr><td><strong>E3</strong></td><td>IID · TLS+Auth</td><td class="num">%0</td><td>FedAvg</td><td class="num">3</td><td class="num">0.9903 ± 0.0002</td><td class="num">0.9989 ± 0.0005</td><td class="num">0.9816 ± 0.0000</td><td class="num">0.9902 ± 0.0002</td><td class="num">0.0011 ± 0.0005</td><td class="num">10.38 ± 0.10</td></tr>
+      <tr><td><strong>E4</strong></td><td>Non-IID · TLS+Auth</td><td class="num">%0</td><td>FedAvg</td><td class="num">3</td><td class="num">0.9901 ± 0.0003</td><td class="num">0.9986 ± 0.0006</td><td class="num">0.9816 ± 0.0000</td><td class="num">0.9900 ± 0.0003</td><td class="num">0.0013 ± 0.0006</td><td class="num">10.39 ± 0.11</td></tr>
+      <tr><td><strong>E5-30%</strong></td><td>IID · TLS+Auth</td><td class="num">%30</td><td>FedAvg</td><td class="num">3</td><td class="num">0.9904 ± 0.0000</td><td class="num">0.9995 ± 0.0002</td><td class="num">0.9813 ± 0.0002</td><td class="num">0.9903 ± 0.0000</td><td class="num">0.0005 ± 0.0002</td><td class="num">11.54 ± 1.12</td></tr>
+      <tr><td><strong>E5-60%</strong></td><td>IID · TLS+Auth</td><td class="num">%60</td><td>FedAvg</td><td class="num">3</td><td class="num">0.9902 ± 0.0002</td><td class="num">0.9996 ± 0.0004</td><td class="num">0.9808 ± 0.0000</td><td class="num">0.9901 ± 0.0002</td><td class="num">0.0004 ± 0.0004</td><td class="num">10.17 ± 0.12</td></tr>
+      <tr><td><strong>E5-100%</strong></td><td>IID · TLS+Auth</td><td class="num">%100</td><td>FedAvg</td><td class="num">3</td><td class="num">0.9904 ± 0.0000</td><td class="num">1.0000 ± 0.0000</td><td class="num">0.9808 ± 0.0000</td><td class="num">0.9903 ± 0.0000</td><td class="num">0.0000 ± 0.0000</td><td class="num">10.31 ± 0.27</td></tr>
+      <tr><td><strong>E6-0%</strong></td><td>IID · TLS+Auth</td><td class="num">%0</td><td><strong>Median</strong></td><td class="num">3</td><td class="num">0.9902 ± 0.0002</td><td class="num">0.9988 ± 0.0004</td><td class="num"><strong>0.9816 ± 0.0000</strong></td><td class="num">0.9901 ± 0.0002</td><td class="num">0.0012 ± 0.0004</td><td class="num">9.48 ± 0.16</td></tr>
+      <tr><td><strong>E6-30%</strong></td><td>IID · TLS+Auth</td><td class="num">%30</td><td><strong>Median</strong></td><td class="num">3</td><td class="num">0.9903 ± 0.0003</td><td class="num">0.9991 ± 0.0006</td><td class="num"><strong>0.9816 ± 0.0000</strong></td><td class="num">0.9902 ± 0.0003</td><td class="num">0.0009 ± 0.0006</td><td class="num">10.19 ± 0.21</td></tr>
+      <tr><td><strong>E6-60%</strong></td><td>IID · TLS+Auth</td><td class="num">%60</td><td><strong>Median</strong></td><td class="num">3</td><td class="num">0.9903 ± 0.0003</td><td class="num">0.9991 ± 0.0006</td><td class="num"><strong>0.9816 ± 0.0000</strong></td><td class="num">0.9902 ± 0.0003</td><td class="num">0.0009 ± 0.0006</td><td class="num">10.21 ± 0.10</td></tr>
+      <tr><td><strong>E6-100%</strong></td><td>IID · TLS+Auth</td><td class="num">%100</td><td><strong>Median</strong></td><td class="num">3</td><td class="num">0.9903 ± 0.0003</td><td class="num">0.9991 ± 0.0006</td><td class="num"><strong>0.9816 ± 0.0000</strong></td><td class="num">0.9902 ± 0.0003</td><td class="num">0.0009 ± 0.0006</td><td class="num">10.27 ± 0.06</td></tr>
+    </tbody>
+  </table>
+
+  <div class="figure">
+    <img src="../results/learning_curves_e3_e4.png" alt="E3 vs E4 Öğrenme Eğrileri" />
+    <div class="caption">Şekil 1: E3 (IID) ve E4 (Non-IID) deneylerinin 10 tur boyunca Test Accuracy, Attack Recall, F1 ve FPR eğrileri (Ortalama ± Std, tohumlar 42/43/44).</div>
+  </div>
+
+  <div class="figure">
+    <img src="../results/learning_curves_e5_e6.png" alt="E5 vs E6 Tur Bazlı Saldırı ve Savunma Eğrileri" />
+    <div class="caption">Şekil 2: %30, %60 ve %100 etiket çevirme saldırısında E5 (FedAvg) ile E6 (Coordinate-wise Median) yöntemlerinin Attack Recall ve Test BCE Loss seyri.</div>
+  </div>
+
+  <div class="page-break"></div>
+  <div class="figure">
+    <img src="../results/attack_defense_comparison.png" alt="E5 vs E6 Karşılaştırma Çubuk Grafiği" />
+    <div class="caption">Şekil 3: %0 (Temiz: E3 FedAvg vs E6-0% Median), %30, %60 ve %100 zehirleme oranlarında FedAvg ve Coordinate-wise Median nihai metrik karşılaştırması.</div>
+  </div>
+
+  <div class="figure">
+    <img src="../results/overall_experiments_comparison.png" alt="E1-E6 Genel Karşılaştırma" />
+    <div class="caption">Şekil 4: E1–E6 tüm deney matrisi genel başarım karşılaştırması (yakınlaştırılmış ölçek, 0.975–0.994).</div>
+  </div>
+
+  <h3>6.1. Karışıklık Matrisi (Confusion Matrix) Karşılaştırması (<code>seed=42</code>)</h3>
+  <div class="cm-grid">
+    <img src="../results/e1_confusion_matrix.png" alt="E1 CM" />
+    <img src="../results/e3_iid_tls_fedavg_seed42_confusion_matrix.png" alt="E3 CM" />
+    <img src="../results/e5_iid_poison100_fedavg_seed42_confusion_matrix.png" alt="E5-100% CM" />
+    <img src="../results/e6_iid_poison100_median_seed42_confusion_matrix.png" alt="E6-100% CM" />
+  </div>
+  <div class="caption" style="text-align:center; margin-bottom:12px;">Şekil 5: E1 Merkezi (TN=2498, FP=2, FN=45, TP=2455), E3 Temiz IID (2498/2/46/2454), E5-100% FedAvg (2500/0/48/2452) ve E6-100% Median (2499/1/46/2454) test karışıklık matrisleri.</div>
+
+  <div class="page-break"></div>
+  <h2>7. Zorunlu 5 Araştırma Sorusunun Deneysel Yanıtları</h2>
+
+  <div class="rq-card">
+    <div class="rq-title">1. TLS hangi tehdide karşı korur?</div>
+    <p>TLS 1.3 (zorunlu sunucu sertifika doğrulamasıyla) <strong>pasif ağ dinleme (eavesdropping), aktif trafik değiştirme (tampering) ve sahte sunucu / MITM saldırılarına</strong> karşı korur. <code>e2_unencrypted.pcapng</code> içinde açık gRPC başlıkları ve ham ağırlık verileri görülürken, <code>e3_tls_encrypted.pcapng.lz4</code> yakalamasında tüm trafik <code>TLSv1.3</code> (<code>TLS_CHACHA20_POLY1305_SHA256</code>, 256-bit AEAD) altında şifrelenmiştir. Ayrıca <code>tls_invalid_cert.log</code>, sahte CA imzalı sunucu sertifikasının <code>OPENSSL_internal:CERTIFICATE_VERIFY_FAILED</code> ile reddedildiğini kanıtlamıştır. E2 ve E3 (<code>seed=42</code>) birebir aynı test başarımını (<code>Accuracy=0.9904</code>, <code>F1=0.9903</code>) vererek şifrelemenin doğruluk kaybı yaratmadığını göstermiştir.</p>
+  </div>
+
+  <div class="rq-card">
+    <div class="rq-title">2. İstemci kimlik doğrulaması ve yetkilendirme neyi engeller?</div>
+    <p>Kayıtsız/yabancı (Sybil) düğümlerin federasyona katılmasını, kimlik taklidini (impersonation), tekrar (replay) saldırılarını ve yetkisi kaldırılmış istemcilerin güncelleme göndermesini engeller. <code>auth_4_positive.log</code> 4 yetkili istemcinin benzersiz ECDSA P-384 parmak izleriyle kabul edildiğini (<code>ALLOW</code>); <code>auth_3_negative.log</code> ise (i) kayıtsız 5. istemcinin, (ii) yetkili <code>client1.pub</code> kimliğini yanlış özel anahtarla imzalayan saldırganın ve (iii) <code>authorized_keys.txt</code>&rsquo;ten canlı çıkarılan <code>client4</code>&rsquo;ün <code>StatusCode.UNAUTHENTICATED</code> ile reddedildiğini kanıtlamıştır.</p>
+  </div>
+
+  <div class="rq-card">
+    <div class="rq-title">3. Yetkili bir istemci neden veri/model zehirleme yapabilir? (Tohum Değişkenliği Analizi)</div>
+    <p>TLS ve ECDSA kimlik doğrulaması yalnızca iletişim güvenliğini ve anahtar sahipliğini kanıtlar; istemcinin yerel verisinin dürüstlüğünü garanti edemez. Sunucu ham veriyi göremediğinden ele geçirilmiş yetkili bir iç aktör (<code>client1</code>) <code>ALLOW</code> alarak geçebilir. E5&rsquo;te <code>client1</code> saldırı etiketlerinin %30/%60/%100&rsquo;ünü Normal&rsquo;e çevirdiğinde <strong>tohum değişkenliğinden açıkça büyük bozulmalar</strong> gözlenmiştir: Tur 1 Test BCE Loss <code>0.064&rarr;0.172</code> (+%168), Tur 10 Test Loss <code>0.0417&rarr;0.0507</code> (+%21,6, E3 <code>std=0.0008</code>&rsquo;in 11&times; katı) ve Attack Recall tüm tohumlarda <code>0.9816±0.0000&rarr;0.9808±0.0000</code> (<code>-0.0008</code>, <code>std=0.0000</code>) olmuştur. Buna karşılık Accuracy (<code>0.9903±0.0002</code> vs <code>0.9904±0.0000</code>) ve F1 farkı tohum değişkenliği içinde kalmıştır; çünkü 3 dürüst istemcinin %75 ağırlığı ayrışabilir DDoS/DoS özelliklerini büyük ölçüde korumuş, ayrıca Normal lehine kayan karar sınırının FP&rsquo;yi <code>2&rarr;0</code>&rsquo;a (<code>FPR=0.0000</code>) indirmesi FN artışını (<code>46&rarr;48</code>) genel Accuracy içinde maskelemiştir.</p>
+  </div>
+
+  <div class="rq-card">
+    <div class="rq-title">4. Non-IID veri dağılımının modele etkisi nedir?</div>
+    <p>İstemcilerin yerel sınıf oranları %20/%40/%60/%80 Normal biçiminde ayrıştığında her düğüm kendi yerel dağılımına doğru optimize olur (<em>client drift</em>). Şekil 1&rsquo;de görüldüğü gibi E4 Non-IID 1–4. turlarda E3 IID&rsquo;nin gerisinde kalmış (Tur 1 Accuracy <code>0.9856</code> vs <code>0.9865</code>; Tur 1 FPR <code>0.0088</code> vs <code>0.0069</code>) ve tohumlar arası standart sapma artmıştır. 10. tur sonunda toplam veri dengesi ve CICIoT2023 özellik ayrışabilirliği sayesinde E4 (<code>F1=0.9900±0.0003</code>) E3&rsquo;e (<code>0.9902±0.0002</code>) çok yaklaşmış, ancak daha yüksek FPR (<code>0.0013</code> vs <code>0.0011</code>) ve varyans sergilemiştir.</p>
+  </div>
+
+  <div class="rq-card">
+    <div class="rq-title">5. Uygulanan savunmanın (Coordinate-wise Median) faydası, temiz veri maliyeti ve sınırları nelerdir?</div>
+    <p><strong>Fayda &amp; Temiz Veri Maliyeti:</strong> 4 istemcide her parametre koordinatının medyanı ortadaki iki değerin ortalaması olduğundan, <strong>temiz veride (<code>E6-0%</code> vs E3)</strong> yalnızca <code>-0.0001</code> Accuracy/F1 farkı (<code>0.9902±0.0002</code> vs <code>0.9903±0.0002</code> — tohum değişkenliği içinde), <code>0.0000</code> Attack Recall kaybı (<code>0.9816</code>) ve ek süre maliyeti olmaksızın (<code>9.48 s</code> vs <code>10.38 s</code>) çalışmıştır. Saldırı altında ise tek zehirli istemcinin ~7–8&times; uzaklıktaki (<code>L2 ≈ 2.78–3.49</code> vs dürüst <code>0.31–0.54</code>) güncellemeleri doğrudan elenmiş; E6 tüm oranlarda (%30/%60/%100) Test BCE Loss&rsquo;u <code>0.0507 &rarr; 0.0413</code>&rsquo;e, Attack Recall&rsquo;ı <code>0.9808 &rarr; 0.9816</code>&rsquo;ya geri kazanmıştır (<code>~10.2 s</code>).<br/>
+    <strong>Sınırlar:</strong> (1) Kötü niyetli istemci oranı %50 eşiğine ulaştığında (<em>f &ge; n/2</em>, yani 4 istemcide 2+ saldırgan) medyan kırılır; (2) aşırı Non-IID ortamda nadir saldırı türlerini (&lt;%0,1 Web/Brute Force) yalnızca tek bir dürüst istemci görüyorsa bu meşru güncellemeler de aykırı sayılarak bastırılabilir; (3) koordinat bazlı işlem vektör geometrisini incelemediğinden gizli arka kapı (backdoor) saldırılarına karşı norm kırpma, Trimmed Mean veya Multi-Krum ile birleştirilmelidir.</p>
+  </div>
+
+  <h2>8. Sonuç ve Yapay Zekâ Araçları Kullanım Beyanı</h2>
+  <p>Bu çalışmada gerçek gRPC soketleri üzerinden çalışan Flower <code>1.44.0</code> FL-IDS sisteminde <strong>derinlemesine savunma</strong> yaklaşımının etkinliği kanıtlanmıştır: TLS 1.3 taşıma gizliliğini ve sunucu kimliğini, ECDSA P-384 istemci kimlik doğrulaması yetkili düğüm erişimini, Coordinate-wise Median ise yetkili iç aktör zehirlemesine karşı model bütünlüğünü korumuştur.</p>
+  <p><strong>Yapay Zekâ Kullanım Beyanı:</strong> Kod geliştirme, Windows çoklu süreç ve OpenBLAS bellek hata ayıklama, Flower <code>1.44.0</code> gRPC interceptor entegrasyonu, grafik düzenleme ve rapor biçimlendirme süreçlerinde yapay zekâ destekli yazılım asistanından (Antigravity / Gemini) yararlanılmıştır. Tüm deneyler yerel makinede gerçek soketlerle çalıştırılmış; tüm kodlar, pcap yakalamaları, güvenlik logları ve metrik çıktıları ekip tarafından doğrulanmıştır.</p>
+
+  <h2>9. Kaynakça</h2>
+  <ol style="font-size: 9pt;">
+    <li>E. C. P. Neto, S. Dadkhah, R. Ferreira, A. Zohourian, R. Lu, A. A. Ghorbani, &ldquo;CICIoT2023: A Real-Time Dataset and Benchmark for Large-Scale Attacks in IoT Environment,&rdquo; <em>Sensors</em>, 23(13):5941, 2023. doi:10.3390/s23135941.</li>
+    <li>H. B. McMahan, E. Moore, D. Ramage, S. Hampson, B. A. y Arcas, &ldquo;Communication-Efficient Learning of Deep Networks from Decentralized Data,&rdquo; <em>AISTATS</em>, 2017.</li>
+    <li>D. J. Beutel et al., &ldquo;Flower: A Friendly Federated Learning Research Framework,&rdquo; arXiv:2007.14390, 2020 (Flower v1.44.0).</li>
+    <li>D. Yin, Y. Chen, R. Kannan, P. Bartlett, &ldquo;Byzantine-Robust Distributed Learning: Towards Optimal Statistical Rates,&rdquo; <em>ICML</em>, 2018.</li>
+    <li>E. Rescorla, &ldquo;The Transport Layer Security (TLS) Protocol Version 1.3,&rdquo; <em>IETF RFC 8446</em>, 2018.</li>
+  </ol>
+
+</body>
+</html>

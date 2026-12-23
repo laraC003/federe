@@ -1,0 +1,60 @@
+=== PHASE 3 SECURITY TEST 3: 3 NEGATIVE CLIENT AUTH TESTS (2026-12-19T13:04:12Z) ===
+Objective : Verify that over valid TLS 1.2/1.3, the server strictly rejects:
+            (i)   Unregistered 5th client (client5_unregistered),
+            (ii)  Wrong private key (authorized client1.pub signed with client5_unregistered.key),
+            (iii) Revoked client (client4 removed from authorized_keys.txt).
+Server    : 127.0.0.1:8083 using certs_and_keys/server.crt + ECDSA ServerAuthInterceptor
+
+------------------------------------------------------------
+[CASE (i)] Unregistered 5th client (client5_unregistered.key)
+Client ExitCode=1
+Client STDOUT: [Client 5] Loaded iid seed=42 | N=16 (Benign=16, Attack=0, flipped=0) | connecting to 127.0.0.1:8083 (tls=True)
+[Client 5] TLS+Auth enabled | ca=ca.crt | key=client5_unregistered.key | claimed_pub_fp=SHA256:5a8fb82e3a7b1f6834f30698
+Client STDERR (tail):            ~~~~~~~~~~^^
+  File "C:\Users\asus\Desktop\fl-ids-security-project\venv\Lib\site-packages\grpc\_channel.py", line 965, in _next
+    raise self
+grpc._channel._MultiThreadedRendezvous: <_MultiThreadedRendezvous of RPC that terminated with:
+	status = StatusCode.UNAUTHENTICATED
+	details = "Unauthorized client: public key (SHA256:5a8fb82e3a7b1f6834f30698) is not in authorized_keys.txt (unregistered or revoked)"
+	debug_error_string = "UNAUTHENTICATED:Unauthorized client: public key (SHA256:5a8fb82e3a7b1f6834f30698) is not in authorized_keys.txt (unregistered or revoked)"
+>
+Case (i) Verdict: PASS (REJECTED with StatusCode.UNAUTHENTICATED)
+
+------------------------------------------------------------
+[CASE (ii)] Wrong private key (claimed client1.pub, signed with client5_unregistered.key)
+Client ExitCode=1
+Client STDOUT: [Client 1] Loaded iid seed=42 | N=10000 (Benign=5000, Attack=5000, flipped=0) | connecting to 127.0.0.1:8083 (tls=True)
+[Client 1] TLS+Auth enabled | ca=ca.crt | key=client5_unregistered.key | claimed_pub_fp=SHA256:9fd48902e515789af470c0f9
+Client STDERR (tail):            ~~~~~~~~~~^^
+  File "C:\Users\asus\Desktop\fl-ids-security-project\venv\Lib\site-packages\grpc\_channel.py", line 965, in _next
+    raise self
+grpc._channel._MultiThreadedRendezvous: <_MultiThreadedRendezvous of RPC that terminated with:
+	status = StatusCode.UNAUTHENTICATED
+	details = "Authentication failed: invalid ECDSA signature for authorized key 'client1' (SHA256:9fd48902e515789af470c0f9) — wrong private key"
+	debug_error_string = "UNAUTHENTICATED:Authentication failed: invalid ECDSA signature for authorized key 'client1' (SHA256:9fd48902e515789af470c0f9) — wrong private key"
+>
+Case (ii) Verdict: PASS (REJECTED with StatusCode.UNAUTHENTICATED — invalid ECDSA signature)
+
+------------------------------------------------------------
+[CASE (iii)] Revoked client (client4 removed live from authorized_keys.txt)
+Revoked client4 from authorized_keys.txt (remaining authorized keys: 3)
+Client ExitCode=1
+Client STDOUT: [Client 4] Loaded iid seed=42 | N=10000 (Benign=5000, Attack=5000, flipped=0) | connecting to 127.0.0.1:8083 (tls=True)
+[Client 4] TLS+Auth enabled | ca=ca.crt | key=client4.key | claimed_pub_fp=SHA256:e3fceea7bd80c219629673b1
+Client STDERR (tail):            ~~~~~~~~~~^^
+  File "C:\Users\asus\Desktop\fl-ids-security-project\venv\Lib\site-packages\grpc\_channel.py", line 965, in _next
+    raise self
+grpc._channel._MultiThreadedRendezvous: <_MultiThreadedRendezvous of RPC that terminated with:
+	status = StatusCode.UNAUTHENTICATED
+	details = "Unauthorized client: public key (SHA256:e3fceea7bd80c219629673b1) is not in authorized_keys.txt (unregistered or revoked)"
+	debug_error_string = "UNAUTHENTICATED:Unauthorized client: public key (SHA256:e3fceea7bd80c219629673b1) is not in authorized_keys.txt (unregistered or revoked)"
+>
+Case (iii) Verdict: PASS (REJECTED with StatusCode.UNAUTHENTICATED — revoked key)
+
+------------------------------------------------------------
+--- Server [ServerAuth] Audit Log ---
+2026-12-19T13:04:25Z [ServerAuth] DENY  peer=ipv4:127.0.0.1:63359 tls=ssl claimed_id=client5_unregistered fp=SHA256:5a8fb82e3a7b1f6834f30698 reason=unregistered_or_revoked_key
+2026-12-19T13:04:33Z [ServerAuth] DENY  peer=ipv4:127.0.0.1:63366 tls=ssl claimed_id=client1_wrong_private_key authorized_label=client1 fp=SHA256:9fd48902e515789af470c0f9 reason=invalid_ecdsa_signature
+2026-12-19T13:04:41Z [ServerAuth] DENY  peer=ipv4:127.0.0.1:63377 tls=ssl claimed_id=client4_revoked fp=SHA256:e3fceea7bd80c219629673b1 reason=unregistered_or_revoked_key
+
+RESULT: PASS — All 3 negative authentication cases (unregistered, wrong key, revoked) strictly REJECTED.

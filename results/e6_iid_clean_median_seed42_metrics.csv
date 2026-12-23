@@ -1,0 +1,2 @@
+experiment,strategy,seed,rounds,num_clients,tls,total_time_sec,final_val_loss,final_test_loss,accuracy,precision,attack_recall,f1,fpr,tn,fp,fn,tp
+e6_iid_clean_median_seed42,median,42,10,4,True,9.401,0.054894,0.042546,0.9902,0.9987789987789988,0.9816,0.9901149889045794,0.0012,2497,3,46,2454

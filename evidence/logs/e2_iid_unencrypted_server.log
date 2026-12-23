@@ -1,0 +1,28 @@
+[Server] Starting Flower 1.44.0 gRPC server at 127.0.0.1:8080 | rounds=10, clients=4, seed=42, strategy=fedavg, tls=False, output_prefix=e2_iid_unencrypted
+[Server] Round 00/10 | val_loss=0.696639 val_f1=0.6665 | test_loss=0.696433 acc=0.4998 prec=0.4999 recall=0.9996 f1=0.6665 fpr=1.0000 | t=0.27s
+[Server] Round 01/10 | val_loss=0.079572 val_f1=0.9830 | test_loss=0.064291 acc=0.9870 prec=0.9943 recall=0.9796 f1=0.9869 fpr=0.0056 | t=8.85s
+[Server] Round 02/10 | val_loss=0.062169 val_f1=0.9856 | test_loss=0.047175 acc=0.9890 prec=0.9972 recall=0.9808 f1=0.9889 fpr=0.0028 | t=9.16s
+[Server] Round 03/10 | val_loss=0.059104 val_f1=0.9862 | test_loss=0.045371 acc=0.9898 prec=0.9984 recall=0.9812 f1=0.9897 fpr=0.0016 | t=9.47s
+[Server] Round 04/10 | val_loss=0.058122 val_f1=0.9864 | test_loss=0.044568 acc=0.9898 prec=0.9984 recall=0.9812 f1=0.9897 fpr=0.0016 | t=9.82s
+[Server] Round 05/10 | val_loss=0.057026 val_f1=0.9866 | test_loss=0.044010 acc=0.9900 prec=0.9988 recall=0.9812 f1=0.9899 fpr=0.0012 | t=10.12s
+[Server] Round 06/10 | val_loss=0.057004 val_f1=0.9866 | test_loss=0.043240 acc=0.9902 prec=0.9992 recall=0.9812 f1=0.9901 fpr=0.0008 | t=10.44s
+[Server] Round 07/10 | val_loss=0.056586 val_f1=0.9868 | test_loss=0.043163 acc=0.9904 prec=0.9992 recall=0.9816 f1=0.9903 fpr=0.0008 | t=10.75s
+[Server] Round 08/10 | val_loss=0.055799 val_f1=0.9868 | test_loss=0.043008 acc=0.9902 prec=0.9988 recall=0.9816 f1=0.9901 fpr=0.0012 | t=11.37s
+[Server] Round 09/10 | val_loss=0.055300 val_f1=0.9868 | test_loss=0.042395 acc=0.9906 prec=0.9996 recall=0.9816 f1=0.9905 fpr=0.0004 | t=11.67s
+[Server] Round 10/10 | val_loss=0.055145 val_f1=0.9868 | test_loss=0.042528 acc=0.9904 prec=0.9992 recall=0.9816 f1=0.9903 fpr=0.0008 | t=12.06s
+
+=== Federated Server Final Test Summary ===
+Experiment          : e2_iid_unencrypted
+Total FL Time       : 12.09 s
+Test Loss           : 0.042528
+Accuracy            : 0.990400
+Precision           : 0.999186
+Attack Recall (TPR) : 0.981600
+F1-score            : 0.990315
+FPR                 : 0.000800
+Confusion Matrix    : TN=2498, FP=2, FN=46, TP=2454
+Saved model weights : C:\Users\asus\Desktop\fl-ids-security-project\results\e2_iid_unencrypted_model.pt
+Saved rounds CSV    : C:\Users\asus\Desktop\fl-ids-security-project\results\e2_iid_unencrypted_rounds.csv
+Saved metrics JSON  : C:\Users\asus\Desktop\fl-ids-security-project\results\e2_iid_unencrypted_metrics.json
+Saved metrics CSV   : C:\Users\asus\Desktop\fl-ids-security-project\results\e2_iid_unencrypted_metrics.csv
+Saved CM image      : C:\Users\asus\Desktop\fl-ids-security-project\results\e2_iid_unencrypted_confusion_matrix.png

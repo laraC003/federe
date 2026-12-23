@@ -1,0 +1,2 @@
+experiment,seed,epochs,lr,batch_size,device,total_training_time_sec,final_train_loss,final_val_loss,test_loss,accuracy,precision,attack_recall,f1,fpr,tn,fp,fn,tp
+E1_centralized,42,10,0.001,128,cpu,4.6213,0.041439,0.051712,0.037995,0.9906,0.9991859991859992,0.982,0.9905184587452087,0.0008,2498,2,45,2455

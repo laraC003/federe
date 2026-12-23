@@ -1,0 +1,13 @@
+[Client 2] Loaded iid seed=44 | N=10000 (Benign=5000, Attack=5000, flipped=0) | connecting to 127.0.0.1:8124 (tls=True)
+[Client 2] TLS+Auth enabled | ca=ca.crt | key=client2.key | claimed_pub_fp=SHA256:6965e772152822b7c3dca88c
+[Client 2] Round 01 | samples=10000 | local_epochs=1 | train_loss=0.329964 | poison_rate=0.00
+[Client 2] Round 02 | samples=10000 | local_epochs=1 | train_loss=0.070075 | poison_rate=0.00
+[Client 2] Round 03 | samples=10000 | local_epochs=1 | train_loss=0.059865 | poison_rate=0.00
+[Client 2] Round 04 | samples=10000 | local_epochs=1 | train_loss=0.057319 | poison_rate=0.00
+[Client 2] Round 05 | samples=10000 | local_epochs=1 | train_loss=0.055873 | poison_rate=0.00
+[Client 2] Round 06 | samples=10000 | local_epochs=1 | train_loss=0.054782 | poison_rate=0.00
+[Client 2] Round 07 | samples=10000 | local_epochs=1 | train_loss=0.054948 | poison_rate=0.00
+[Client 2] Round 08 | samples=10000 | local_epochs=1 | train_loss=0.055313 | poison_rate=0.00
+[Client 2] Round 09 | samples=10000 | local_epochs=1 | train_loss=0.053950 | poison_rate=0.00
+[Client 2] Round 10 | samples=10000 | local_epochs=1 | train_loss=0.053415 | poison_rate=0.00
+[Client 2] Finished cleanly.

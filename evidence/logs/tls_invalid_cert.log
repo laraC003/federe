@@ -1,0 +1,78 @@
+=== PHASE 3 SECURITY TEST 1: TLS INVALID / UNTRUSTED SERVER CERTIFICATE (2026-12-19T13:03:32Z) ===
+Objective : Verify that client strictly validates server TLS certificate against
+            certs_and_keys/ca.crt and REJECTS an untrusted server certificate.
+Server    : 127.0.0.1:8081 using certs_and_keys/untrusted_server.crt (Rogue CA)
+Client    : client1 trusting ONLY certs_and_keys/ca.crt (certificate verification ENABLED)
+
+[TLS Probe] Expected SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)
+[Flower Client] ExitCode=1
+--- Client STDOUT ---
+[Client 1] Loaded iid seed=42 | N=10000 (Benign=5000, Attack=5000, flipped=0) | connecting to 127.0.0.1:8081 (tls=True)
+[Client 1] TLS+Auth enabled | ca=ca.crt | key=client1.key | claimed_pub_fp=SHA256:9fd48902e515789af470c0f9
+--- Client STDERR ---
+[93mWARNING [0m:   DEPRECATED FEATURE: flwr.client.start_client() is deprecated.
+	Instead, use the `flower-supernode` CLI command to start a SuperNode as shown below:
+
+		$ flower-supernode --insecure --superlink='<IP>:<PORT>'
+
+	To view all available options, run:
+
+		$ flower-supernode --help
+
+	Using `start_client()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+Traceback (most recent call last):
+  File "C:\Users\asus\Desktop\fl-ids-security-project\src\fl_client.py", line 396, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\asus\Desktop\fl-ids-security-project\src\fl_client.py", line 375, in main
+    fl.client.start_client(
+    ~~~~~~~~~~~~~~~~~~~~~~^
+        server_address=args.server_address,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        max_wait_time=30.0,
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\asus\Desktop\fl-ids-security-project\venv\Lib\site-packages\flwr\compat\client\app.py", line 187, in start_client
+    start_client_internal(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        server_address=server_address,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<10 lines>...
+        max_wait_time=max_wait_time,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\asus\Desktop\fl-ids-security-project\venv\Lib\site-packages\flwr\compat\client\app.py", line 394, in start_client_internal
+    message = receive()
+  File "C:\Users\asus\Desktop\fl-ids-security-project\venv\Lib\site-packages\flwr\compat\client\grpc_client\connection.py", line 138, in receive
+    proto = next(server_message_iterator)
+  File "C:\Users\asus\Desktop\fl-ids-security-project\venv\Lib\site-packages\grpc\_channel.py", line 547, in __next__
+    return self._next()
+           ~~~~~~~~~~^^
+  File "C:\Users\asus\Desktop\fl-ids-security-project\venv\Lib\site-packages\grpc\_channel.py", line 965, in _next
+    raise self
+grpc._channel._MultiThreadedRendezvous: <_MultiThreadedRendezvous of RPC that terminated with:
+	status = StatusCode.UNAVAILABLE
+	details = "failed to connect to all addresses; last error: UNKNOWN: ipv4:127.0.0.1:8081: Tls handshake failed (TSI_PROTOCOL_FAILURE): SSL_ERROR_SSL: error:1000007d:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate: OK"
+	debug_error_string = "UNAVAILABLE:failed to connect to all addresses; last error: UNKNOWN: ipv4:127.0.0.1:8081: Tls handshake failed (TSI_PROTOCOL_FAILURE): SSL_ERROR_SSL: error:1000007d:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate: OK"
+>
+
+RESULT: PASS — Untrusted server certificate strictly REJECTED during TLS handshake.
+
+--- Server STDOUT ---
+[Server] Starting Flower 1.44.0 gRPC server at 127.0.0.1:8081 | rounds=1, clients=1, seed=42, strategy=fedavg, tls=True, output_prefix=sec_test_invalid_cert
+[Server] Secure gRPC TLS 1.2/1.3 + ECDSA Client Auth listening on 127.0.0.1:8081 (authorized_keys=C:\Users\asus\Desktop\fl-ids-security-project\certs_and_keys\authorized_keys.txt)
+[Server] Round 00/01 | val_loss=0.696639 val_f1=0.6665 | test_loss=0.696433 acc=0.4998 prec=0.4999 recall=0.9996 f1=0.6665 fpr=1.0000 | t=0.18s
+--- Server STDERR (tail) ---
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+[92mINFO [0m:      initial parameters (loss, other metrics): 0.6964331269264221, {'accuracy': 0.4998, 'precision': 0.4998999799959992, 'attack_recall': 0.9996, 'f1': 0.6664888651820243, 'fpr': 1.0, 'val_loss': 0.6966392553329468, 'val_f1': 0.6664888651820243}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]

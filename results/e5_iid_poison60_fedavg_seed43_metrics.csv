@@ -1,0 +1,2 @@
+experiment,strategy,seed,rounds,num_clients,tls,total_time_sec,final_val_loss,final_test_loss,accuracy,precision,attack_recall,f1,fpr,tn,fp,fn,tp
+e5_iid_poison60_fedavg_seed43,fedavg,43,10,4,True,10.1147,0.05948,0.04382,0.99,0.9991850040749797,0.9808,0.9899071457408155,0.0008,2498,2,48,2452

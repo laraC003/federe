@@ -1,0 +1,41 @@
+# Experiment Configuration - FL-IDS Security Project (CICIoT2023)
+
+project:
+  name: "fl-ids-security-project"
+  dataset: "CICIoT2023"
+  num_records: 50000
+
+experiment:
+  seeds: [42, 43, 44]
+
+training:
+  lr: 0.001
+  batch_size: 128
+  fed_rounds: 10
+  local_epochs: 1
+  centralized_epochs: 10
+  optimizer: "Adam"
+  loss: "BCEWithLogitsLoss"
+
+model:
+  input_dim: 39
+  hidden_dims: [64, 32]
+  output_dim: 1
+  activation: "ReLU"
+
+federated:
+  framework: "flwr"
+  framework_version: "1.44.0"
+  num_clients: 4
+  client_ids: [1, 2, 3, 4]
+  non_iid_benign_ratios: [0.2, 0.4, 0.6, 0.8]
+
+paths:
+  raw_data_dir: "data/raw"
+  common_data_dir: "data/raw/FL_TLS_Ortak_Veri_v1"
+  processed_data_dir: "data/processed"
+  scaler_params_path: "config/scaler_params.json"
+  certs_dir: "certs_and_keys"
+  results_dir: "results"
+  logs_dir: "evidence/logs"
+  pcaps_dir: "evidence/pcaps"

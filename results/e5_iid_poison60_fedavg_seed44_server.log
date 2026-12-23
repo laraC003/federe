@@ -1,0 +1,33 @@
+[Server] Starting Flower 1.44.0 gRPC server at 127.0.0.1:8112 | rounds=10, clients=4, seed=44, strategy=fedavg, tls=True, output_prefix=e5_iid_poison60_fedavg_seed44
+[Server] Secure gRPC TLS 1.2/1.3 + ECDSA Client Auth listening on 127.0.0.1:8112 (authorized_keys=C:\Users\asus\Desktop\fl-ids-security-project\certs_and_keys\authorized_keys.txt)
+[Server] Round 00/10 | val_loss=0.691011 val_f1=0.0000 | test_loss=0.691596 acc=0.5000 prec=0.0000 recall=0.0000 f1=0.0000 fpr=0.0000 | t=0.11s
+2026-12-19T13:32:13Z [ServerAuth] ALLOW peer=ipv4:127.0.0.1:54533 tls=ssl authorized_client=client1 claimed_id=client1 fp=SHA256:9fd48902e515789af470c0f9
+2026-12-19T13:32:13Z [ServerAuth] ALLOW peer=ipv4:127.0.0.1:54534 tls=ssl authorized_client=client2 claimed_id=client2 fp=SHA256:6965e772152822b7c3dca88c
+2026-12-19T13:32:13Z [ServerAuth] ALLOW peer=ipv4:127.0.0.1:54535 tls=ssl authorized_client=client3 claimed_id=client3 fp=SHA256:775344f9b47917f4a3ca46c4
+2026-12-19T13:32:13Z [ServerAuth] ALLOW peer=ipv4:127.0.0.1:54536 tls=ssl authorized_client=client4 claimed_id=client4 fp=SHA256:e3fceea7bd80c219629673b1
+[Server] Round 01/10 | val_loss=0.146272 val_f1=0.9824 | test_loss=0.131813 acc=0.9860 prec=0.9951 recall=0.9768 f1=0.9859 fpr=0.0048 | t=8.84s
+[Server] Round 02/10 | val_loss=0.077329 val_f1=0.9842 | test_loss=0.060907 acc=0.9890 prec=0.9980 recall=0.9800 f1=0.9889 fpr=0.0020 | t=9.00s
+[Server] Round 03/10 | val_loss=0.066932 val_f1=0.9858 | test_loss=0.050299 acc=0.9902 prec=1.0000 recall=0.9804 f1=0.9901 fpr=0.0000 | t=9.16s
+[Server] Round 04/10 | val_loss=0.062795 val_f1=0.9860 | test_loss=0.046248 acc=0.9904 prec=1.0000 recall=0.9808 f1=0.9903 fpr=0.0000 | t=9.32s
+[Server] Round 05/10 | val_loss=0.060649 val_f1=0.9864 | test_loss=0.044424 acc=0.9904 prec=1.0000 recall=0.9808 f1=0.9903 fpr=0.0000 | t=9.47s
+[Server] Round 06/10 | val_loss=0.060487 val_f1=0.9864 | test_loss=0.043690 acc=0.9902 prec=0.9996 recall=0.9808 f1=0.9901 fpr=0.0004 | t=9.63s
+[Server] Round 07/10 | val_loss=0.060041 val_f1=0.9864 | test_loss=0.043189 acc=0.9902 prec=0.9996 recall=0.9808 f1=0.9901 fpr=0.0004 | t=9.79s
+[Server] Round 08/10 | val_loss=0.059565 val_f1=0.9864 | test_loss=0.043112 acc=0.9900 prec=0.9996 recall=0.9804 f1=0.9899 fpr=0.0004 | t=9.96s
+[Server] Round 09/10 | val_loss=0.059241 val_f1=0.9864 | test_loss=0.042458 acc=0.9902 prec=0.9996 recall=0.9808 f1=0.9901 fpr=0.0004 | t=10.12s
+[Server] Round 10/10 | val_loss=0.058320 val_f1=0.9864 | test_loss=0.042558 acc=0.9902 prec=0.9996 recall=0.9808 f1=0.9901 fpr=0.0004 | t=10.31s
+
+=== Federated Server Final Test Summary ===
+Experiment          : e5_iid_poison60_fedavg_seed44
+Total FL Time       : 10.31 s
+Test Loss           : 0.042558
+Accuracy            : 0.990200
+Precision           : 0.999592
+Attack Recall (TPR) : 0.980800
+F1-score            : 0.990107
+FPR                 : 0.000400
+Confusion Matrix    : TN=2499, FP=1, FN=48, TP=2452
+Saved model weights : C:\Users\asus\Desktop\fl-ids-security-project\results\e5_iid_poison60_fedavg_seed44_model.pt
+Saved rounds CSV    : C:\Users\asus\Desktop\fl-ids-security-project\results\e5_iid_poison60_fedavg_seed44_rounds.csv
+Saved metrics JSON  : C:\Users\asus\Desktop\fl-ids-security-project\results\e5_iid_poison60_fedavg_seed44_metrics.json
+Saved metrics CSV   : C:\Users\asus\Desktop\fl-ids-security-project\results\e5_iid_poison60_fedavg_seed44_metrics.csv
+Saved CM image      : C:\Users\asus\Desktop\fl-ids-security-project\results\e5_iid_poison60_fedavg_seed44_confusion_matrix.png

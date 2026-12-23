@@ -1,0 +1,43 @@
+[Server] Starting Flower 1.44.0 gRPC server at 127.0.0.1:8118 | rounds=10, clients=4, seed=44, strategy=median, tls=True, output_prefix=e6_iid_poison30_median_seed44
+[Server] Secure gRPC TLS 1.2/1.3 + ECDSA Client Auth listening on 127.0.0.1:8118 (authorized_keys=C:\Users\asus\Desktop\fl-ids-security-project\certs_and_keys\authorized_keys.txt)
+[Server] Round 00/10 | val_loss=0.691011 val_f1=0.0000 | test_loss=0.691596 acc=0.5000 prec=0.0000 recall=0.0000 f1=0.0000 fpr=0.0000 | t=0.11s
+2026-12-19T13:33:44Z [ServerAuth] ALLOW peer=ipv4:127.0.0.1:64948 tls=ssl authorized_client=client1 claimed_id=client1 fp=SHA256:9fd48902e515789af470c0f9
+2026-12-19T13:33:44Z [ServerAuth] ALLOW peer=ipv4:127.0.0.1:64949 tls=ssl authorized_client=client2 claimed_id=client2 fp=SHA256:6965e772152822b7c3dca88c
+2026-12-19T13:33:45Z [ServerAuth] ALLOW peer=ipv4:127.0.0.1:64950 tls=ssl authorized_client=client3 claimed_id=client3 fp=SHA256:775344f9b47917f4a3ca46c4
+2026-12-19T13:33:45Z [ServerAuth] ALLOW peer=ipv4:127.0.0.1:64951 tls=ssl authorized_client=client4 claimed_id=client4 fp=SHA256:e3fceea7bd80c219629673b1
+[Defense:Median] Round 01 | aggregated 4 clients | L2_dist_to_median=(c4:0.5579, c2:0.4552, c3:0.6066, c1:2.0755)
+[Server] Round 01/10 | val_loss=0.090110 val_f1=0.9814 | test_loss=0.074509 acc=0.9864 prec=0.9935 recall=0.9792 f1=0.9863 fpr=0.0064 | t=8.67s
+[Defense:Median] Round 02 | aggregated 4 clients | L2_dist_to_median=(c3:0.4834, c1:1.7328, c2:0.3844, c4:0.3797)
+[Server] Round 02/10 | val_loss=0.065563 val_f1=0.9842 | test_loss=0.050295 acc=0.9882 prec=0.9955 recall=0.9808 f1=0.9881 fpr=0.0044 | t=8.83s
+[Defense:Median] Round 03 | aggregated 4 clients | L2_dist_to_median=(c3:0.5985, c2:0.3552, c1:1.5594, c4:0.3695)
+[Server] Round 03/10 | val_loss=0.060764 val_f1=0.9866 | test_loss=0.045469 acc=0.9900 prec=0.9992 recall=0.9808 f1=0.9899 fpr=0.0008 | t=9.00s
+[Defense:Median] Round 04 | aggregated 4 clients | L2_dist_to_median=(c3:0.5297, c1:1.6814, c2:0.3993, c4:0.4607)
+[Server] Round 04/10 | val_loss=0.059019 val_f1=0.9866 | test_loss=0.043970 acc=0.9902 prec=0.9992 recall=0.9812 f1=0.9901 fpr=0.0008 | t=9.17s
+[Defense:Median] Round 05 | aggregated 4 clients | L2_dist_to_median=(c3:0.4898, c4:0.4363, c2:0.3893, c1:1.8096)
+[Server] Round 05/10 | val_loss=0.057775 val_f1=0.9864 | test_loss=0.043542 acc=0.9898 prec=0.9984 recall=0.9812 f1=0.9897 fpr=0.0016 | t=9.34s
+[Defense:Median] Round 06 | aggregated 4 clients | L2_dist_to_median=(c1:1.8943, c2:0.4021, c4:0.3980, c3:0.4737)
+[Server] Round 06/10 | val_loss=0.057525 val_f1=0.9866 | test_loss=0.042465 acc=0.9900 prec=0.9988 recall=0.9812 f1=0.9899 fpr=0.0012 | t=9.52s
+[Defense:Median] Round 07 | aggregated 4 clients | L2_dist_to_median=(c3:0.4830, c4:0.4232, c2:0.4163, c1:1.9513)
+[Server] Round 07/10 | val_loss=0.056886 val_f1=0.9868 | test_loss=0.042092 acc=0.9900 prec=0.9988 recall=0.9812 f1=0.9899 fpr=0.0012 | t=9.69s
+[Defense:Median] Round 08 | aggregated 4 clients | L2_dist_to_median=(c2:0.3663, c1:1.9191, c4:0.4257, c3:0.4449)
+[Server] Round 08/10 | val_loss=0.055999 val_f1=0.9868 | test_loss=0.041578 acc=0.9900 prec=0.9984 recall=0.9816 f1=0.9899 fpr=0.0016 | t=9.85s
+[Defense:Median] Round 09 | aggregated 4 clients | L2_dist_to_median=(c3:0.5095, c1:1.9065, c4:0.4038, c2:0.3803)
+[Server] Round 09/10 | val_loss=0.055684 val_f1=0.9868 | test_loss=0.041197 acc=0.9902 prec=0.9984 recall=0.9820 f1=0.9901 fpr=0.0016 | t=10.02s
+[Defense:Median] Round 10 | aggregated 4 clients | L2_dist_to_median=(c1:1.9612, c2:0.3556, c4:0.4479, c3:0.4634)
+[Server] Round 10/10 | val_loss=0.054648 val_f1=0.9868 | test_loss=0.040882 acc=0.9900 prec=0.9984 recall=0.9816 f1=0.9899 fpr=0.0016 | t=10.18s
+
+=== Federated Server Final Test Summary ===
+Experiment          : e6_iid_poison30_median_seed44
+Total FL Time       : 10.19 s
+Test Loss           : 0.040882
+Accuracy            : 0.990000
+Precision           : 0.998373
+Attack Recall (TPR) : 0.981600
+F1-score            : 0.989915
+FPR                 : 0.001600
+Confusion Matrix    : TN=2496, FP=4, FN=46, TP=2454
+Saved model weights : C:\Users\asus\Desktop\fl-ids-security-project\results\e6_iid_poison30_median_seed44_model.pt
+Saved rounds CSV    : C:\Users\asus\Desktop\fl-ids-security-project\results\e6_iid_poison30_median_seed44_rounds.csv
+Saved metrics JSON  : C:\Users\asus\Desktop\fl-ids-security-project\results\e6_iid_poison30_median_seed44_metrics.json
+Saved metrics CSV   : C:\Users\asus\Desktop\fl-ids-security-project\results\e6_iid_poison30_median_seed44_metrics.csv
+Saved CM image      : C:\Users\asus\Desktop\fl-ids-security-project\results\e6_iid_poison30_median_seed44_confusion_matrix.png
