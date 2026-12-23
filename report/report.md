@@ -1,9 +1,7 @@
 # TLS 1.3 ve İstemci Kimlik Doğrulamalı Flower Federe Öğrenme Tabanlı Saldırı Tespit Sistemi (CICIoT2023)
 
 **Bilgisayar Güvenliği Temelleri — Dönem Projesi Raporu**  
-**Tarih:** Aralık 2026  
-**Veri Seti:** CICIoT2023 Ortak Örneklemi (50.000 kayıt, 39 özellik, ikili sınıflandırma)  
-**Çerçeve:** Flower `1.44.0` (gerçek gRPC soketleri), PyTorch `2.16.0+cpu`, Python `3.14.6`
+**Hazırlayanlar:** Murat Aydın 425434 - Lara Cihan 425490
 
 ---
 
