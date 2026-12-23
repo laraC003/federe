@@ -6,88 +6,88 @@
 [92mINFO [0m:      [ROUND 1]
 [92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
 [92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
-[92mINFO [0m:      fit progress: (1, 0.08369586587548256, {'accuracy': 0.986, 'precision': 0.9919028340080972, 'attack_recall': 0.98, 'f1': 0.9859154929577465, 'fpr': 0.008, 'val_loss': 0.09449226994514465, 'val_f1': 0.9820238335689759}, 7.308069800001249)
+[92mINFO [0m:      fit progress: (1, 0.0836958626806736, {'accuracy': 0.986, 'precision': 0.9919028340080972, 'attack_recall': 0.98, 'f1': 0.9859154929577465, 'fpr': 0.008, 'val_loss': 0.09449226856231689, 'val_f1': 0.9820238335689759}, 7.802265599999373)
 [92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
 [92mINFO [0m:      
 [92mINFO [0m:      [ROUND 2]
 [92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
 [92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
-[92mINFO [0m:      fit progress: (2, 0.04820826515033841, {'accuracy': 0.9888, 'precision': 0.9967479674796748, 'attack_recall': 0.9808, 'f1': 0.9887096774193549, 'fpr': 0.0032, 'val_loss': 0.06312034831047059, 'val_f1': 0.9848085882114646}, 7.557811399999991)
+[92mINFO [0m:      fit progress: (2, 0.04820826553180814, {'accuracy': 0.9888, 'precision': 0.9967479674796748, 'attack_recall': 0.9808, 'f1': 0.9887096774193549, 'fpr': 0.0032, 'val_loss': 0.06312034838199615, 'val_f1': 0.9848085882114646}, 8.068383499999982)
 [92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
 [92mINFO [0m:      
 [92mINFO [0m:      [ROUND 3]
 [92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
 [92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
-[92mINFO [0m:      fit progress: (3, 0.04611769109815359, {'accuracy': 0.9886, 'precision': 0.9959399106780349, 'attack_recall': 0.9812, 'f1': 0.9885150110820068, 'fpr': 0.004, 'val_loss': 0.05957784989476204, 'val_f1': 0.9860182370820668}, 7.8115763000005245)
+[92mINFO [0m:      fit progress: (3, 0.046117690907418726, {'accuracy': 0.9886, 'precision': 0.9959399106780349, 'attack_recall': 0.9812, 'f1': 0.9885150110820068, 'fpr': 0.004, 'val_loss': 0.059577850013971326, 'val_f1': 0.9860182370820668}, 8.317687400000068)
 [92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
 [92mINFO [0m:      
 [92mINFO [0m:      [ROUND 4]
 [92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
 [92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
-[92mINFO [0m:      fit progress: (4, 0.04494049356207252, {'accuracy': 0.9896, 'precision': 0.9979658258746948, 'attack_recall': 0.9812, 'f1': 0.989511899959661, 'fpr': 0.002, 'val_loss': 0.058303522890806196, 'val_f1': 0.986223662884927}, 8.097435300000143)
+[92mINFO [0m:      fit progress: (4, 0.04494049408659339, {'accuracy': 0.9896, 'precision': 0.9979658258746948, 'attack_recall': 0.9812, 'f1': 0.989511899959661, 'fpr': 0.002, 'val_loss': 0.05830352327227593, 'val_f1': 0.986223662884927}, 8.577733699999953)
 [92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
 [92mINFO [0m:      
 [92mINFO [0m:      [ROUND 5]
 [92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
 [92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
-[92mINFO [0m:      fit progress: (5, 0.0439835998557508, {'accuracy': 0.9902, 'precision': 0.9991853360488798, 'attack_recall': 0.9812, 'f1': 0.9901109989909183, 'fpr': 0.0008, 'val_loss': 0.05733578552305699, 'val_f1': 0.9866234292663154}, 8.370482100001027)
+[92mINFO [0m:      fit progress: (5, 0.04398359992727637, {'accuracy': 0.9902, 'precision': 0.9991853360488798, 'attack_recall': 0.9812, 'f1': 0.9901109989909183, 'fpr': 0.0008, 'val_loss': 0.05733578585684299, 'val_f1': 0.9866234292663154}, 8.864461799999845)
 [92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
 [92mINFO [0m:      
 [92mINFO [0m:      [ROUND 6]
 [92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
 [92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
-[92mINFO [0m:      fit progress: (6, 0.04370829899013042, {'accuracy': 0.9902, 'precision': 0.9991853360488798, 'attack_recall': 0.9812, 'f1': 0.9901109989909183, 'fpr': 0.0008, 'val_loss': 0.056540126192569734, 'val_f1': 0.9866234292663154}, 8.64581680000083)
+[92mINFO [0m:      fit progress: (6, 0.04370829910933972, {'accuracy': 0.9902, 'precision': 0.9991853360488798, 'attack_recall': 0.9812, 'f1': 0.9901109989909183, 'fpr': 0.0008, 'val_loss': 0.056540125691890715, 'val_f1': 0.9866234292663154}, 9.14564160000009)
 [92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
 [92mINFO [0m:      
 [92mINFO [0m:      [ROUND 7]
 [92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
 [92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
-[92mINFO [0m:      fit progress: (7, 0.04365763906538486, {'accuracy': 0.9902, 'precision': 0.9987789987789988, 'attack_recall': 0.9816, 'f1': 0.9901149889045794, 'fpr': 0.0012, 'val_loss': 0.05607005554437637, 'val_f1': 0.9866234292663154}, 8.907772100001239)
+[92mINFO [0m:      fit progress: (7, 0.04365765990316868, {'accuracy': 0.9902, 'precision': 0.9987789987789988, 'attack_recall': 0.9816, 'f1': 0.9901149889045794, 'fpr': 0.0012, 'val_loss': 0.056070058953762054, 'val_f1': 0.9866234292663154}, 9.448147799999788)
 [92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
 [92mINFO [0m:      
 [92mINFO [0m:      [ROUND 8]
 [92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
 [92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
-[92mINFO [0m:      fit progress: (8, 0.0429460357144475, {'accuracy': 0.9904, 'precision': 0.999185667752443, 'attack_recall': 0.9816, 'f1': 0.9903147699757869, 'fpr': 0.0008, 'val_loss': 0.055793783324956894, 'val_f1': 0.9866234292663154}, 9.17015210000136)
+[92mINFO [0m:      fit progress: (8, 0.042946040864288805, {'accuracy': 0.9904, 'precision': 0.999185667752443, 'attack_recall': 0.9816, 'f1': 0.9903147699757869, 'fpr': 0.0008, 'val_loss': 0.05579378306269646, 'val_f1': 0.9866234292663154}, 9.702039899999363)
 [92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
 [92mINFO [0m:      
 [92mINFO [0m:      [ROUND 9]
 [92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
 [92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
-[92mINFO [0m:      fit progress: (9, 0.04268693181723356, {'accuracy': 0.99, 'precision': 0.9983726606997559, 'attack_recall': 0.9816, 'f1': 0.9899152884227512, 'fpr': 0.0016, 'val_loss': 0.055802022391557696, 'val_f1': 0.9868287740628165}, 9.400558000001183)
+[92mINFO [0m:      fit progress: (9, 0.04268697394579649, {'accuracy': 0.99, 'precision': 0.9983726606997559, 'attack_recall': 0.9816, 'f1': 0.9899152884227512, 'fpr': 0.0016, 'val_loss': 0.05580222890973091, 'val_f1': 0.9868287740628165}, 9.945762100000138)
 [92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
 [92mINFO [0m:      
 [92mINFO [0m:      [ROUND 10]
 [92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
 [92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
-[92mINFO [0m:      fit progress: (10, 0.04243458182066679, {'accuracy': 0.9902, 'precision': 0.9987789987789988, 'attack_recall': 0.9816, 'f1': 0.9901149889045794, 'fpr': 0.0012, 'val_loss': 0.054900343185663225, 'val_f1': 0.9868287740628165}, 9.686458200001653)
+[92mINFO [0m:      fit progress: (10, 0.04243590249121189, {'accuracy': 0.9902, 'precision': 0.9987789987789988, 'attack_recall': 0.9816, 'f1': 0.9901149889045794, 'fpr': 0.0012, 'val_loss': 0.05490075131058693, 'val_f1': 0.9868287740628165}, 10.199510700000246)
 [92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
 [92mINFO [0m:      
 [92mINFO [0m:      [SUMMARY]
-[92mINFO [0m:      Run finished 10 round(s) in 9.69s
+[92mINFO [0m:      Run finished 10 round(s) in 10.20s
 [92mINFO [0m:      	History (loss, centralized):
 [92mINFO [0m:      		round 0: 0.6964331238746643
-[92mINFO [0m:      		round 1: 0.08369586587548256
-[92mINFO [0m:      		round 2: 0.04820826515033841
-[92mINFO [0m:      		round 3: 0.04611769109815359
-[92mINFO [0m:      		round 4: 0.04494049356207252
-[92mINFO [0m:      		round 5: 0.0439835998557508
-[92mINFO [0m:      		round 6: 0.04370829899013042
-[92mINFO [0m:      		round 7: 0.04365763906538486
-[92mINFO [0m:      		round 8: 0.0429460357144475
-[92mINFO [0m:      		round 9: 0.04268693181723356
-[92mINFO [0m:      		round 10: 0.04243458182066679
+[92mINFO [0m:      		round 1: 0.0836958626806736
+[92mINFO [0m:      		round 2: 0.04820826553180814
+[92mINFO [0m:      		round 3: 0.046117690907418726
+[92mINFO [0m:      		round 4: 0.04494049408659339
+[92mINFO [0m:      		round 5: 0.04398359992727637
+[92mINFO [0m:      		round 6: 0.04370829910933972
+[92mINFO [0m:      		round 7: 0.04365765990316868
+[92mINFO [0m:      		round 8: 0.042946040864288805
+[92mINFO [0m:      		round 9: 0.04268697394579649
+[92mINFO [0m:      		round 10: 0.04243590249121189
 [92mINFO [0m:      	History (metrics, distributed, fit):
 [92mINFO [0m:      	{'train_loss': [(1, 0.32179657056629657),
-[92mINFO [0m:      	                (2, 0.05480345081612468),
-[92mINFO [0m:      	                (3, 0.04732375240847468),
-[92mINFO [0m:      	                (4, 0.04561001695916057),
-[92mINFO [0m:      	                (5, 0.04447681074887514),
-[92mINFO [0m:      	                (6, 0.0439709766455926),
-[92mINFO [0m:      	                (7, 0.04367220993135124),
-[92mINFO [0m:      	                (8, 0.043128640251606704),
-[92mINFO [0m:      	                (9, 0.042836003729421646),
-[92mINFO [0m:      	                (10, 0.042583531284332274)]}
+[92mINFO [0m:      	                (2, 0.0548034502144903),
+[92mINFO [0m:      	                (3, 0.047323752652853726),
+[92mINFO [0m:      	                (4, 0.04561001684144139),
+[92mINFO [0m:      	                (5, 0.04447681070566177),
+[92mINFO [0m:      	                (6, 0.043970976758096365),
+[92mINFO [0m:      	                (7, 0.043672199302352964),
+[92mINFO [0m:      	                (8, 0.04312864294089377),
+[92mINFO [0m:      	                (9, 0.04283585617588833),
+[92mINFO [0m:      	                (10, 0.04258231836855412)]}
 [92mINFO [0m:      	History (metrics, centralized):
 [92mINFO [0m:      	{'accuracy': [(0, 0.4998),
 [92mINFO [0m:      	              (1, 0.986),
@@ -156,14 +156,14 @@
 [92mINFO [0m:      	            (9, 0.9868287740628165),
 [92mINFO [0m:      	            (10, 0.9868287740628165)],
 [92mINFO [0m:      	 'val_loss': [(0, 0.6966392538070679),
-[92mINFO [0m:      	              (1, 0.09449226994514465),
-[92mINFO [0m:      	              (2, 0.06312034831047059),
-[92mINFO [0m:      	              (3, 0.05957784989476204),
-[92mINFO [0m:      	              (4, 0.058303522890806196),
-[92mINFO [0m:      	              (5, 0.05733578552305699),
-[92mINFO [0m:      	              (6, 0.056540126192569734),
-[92mINFO [0m:      	              (7, 0.05607005554437637),
-[92mINFO [0m:      	              (8, 0.055793783324956894),
-[92mINFO [0m:      	              (9, 0.055802022391557696),
-[92mINFO [0m:      	              (10, 0.054900343185663225)]}
+[92mINFO [0m:      	              (1, 0.09449226856231689),
+[92mINFO [0m:      	              (2, 0.06312034838199615),
+[92mINFO [0m:      	              (3, 0.059577850013971326),
+[92mINFO [0m:      	              (4, 0.05830352327227593),
+[92mINFO [0m:      	              (5, 0.05733578585684299),
+[92mINFO [0m:      	              (6, 0.056540125691890715),
+[92mINFO [0m:      	              (7, 0.056070058953762054),
+[92mINFO [0m:      	              (8, 0.05579378306269646),
+[92mINFO [0m:      	              (9, 0.05580222890973091),
+[92mINFO [0m:      	              (10, 0.05490075131058693)]}
 [92mINFO [0m:      

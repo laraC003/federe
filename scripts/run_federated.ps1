@@ -10,6 +10,7 @@ param(
     [int]$LocalEpochs = 1,
     [int]$NumClients = 4,
     [int]$PoisonClient = 1,
+    [string]$PoisonClients = "",
     [double]$PoisonRate = 0.0,
     [string]$CertsDir = "",
     [switch]$Tls
@@ -57,10 +58,20 @@ if ($Tls) {
 $ServerAddress = "${ServerHost}:${Port}"
 $AllProcs = New-Object System.Collections.ArrayList
 
+if ($PoisonClients.Trim() -ne "") {
+    $TargetPoisonClients = @(
+        $PoisonClients.Split(@(',', ' ', ';'), [System.StringSplitOptions]::RemoveEmptyEntries) |
+        ForEach-Object { [int]$_ }
+    )
+} else {
+    $TargetPoisonClients = @($PoisonClient)
+}
+$PoisonClientsDisplay = ($TargetPoisonClients -join ",")
+
 Write-Host "=== Launching Flower FL Experiment: $OutputPrefix ==="
 Write-Host "Python       : $PythonExe"
 Write-Host "Server       : $ServerAddress (rounds=$Rounds, seed=$Seed, strategy=$Strategy, tls=$($Tls.IsPresent))"
-Write-Host "Clients      : $NumClients (data_mode=$DataMode, local_epochs=$LocalEpochs, poison_client=$PoisonClient, poison_rate=$PoisonRate)"
+Write-Host "Clients      : $NumClients (data_mode=$DataMode, local_epochs=$LocalEpochs, poison_clients=[$PoisonClientsDisplay], poison_rate=$PoisonRate)"
 
 try {
     # 1. Start Coordinator Server as independent process
@@ -108,7 +119,7 @@ try {
     $ClientProcs = @()
     for ($cid = 1; $cid -le $NumClients; $cid++) {
         $ClientPoison = 0.0
-        if (($PoisonRate -gt 0.0) -and ($cid -eq $PoisonClient)) {
+        if (($PoisonRate -gt 0.0) -and ($TargetPoisonClients -contains $cid)) {
             $ClientPoison = $PoisonRate
         }
 

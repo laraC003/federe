@@ -1,2 +1,2 @@
 experiment,strategy,seed,rounds,num_clients,tls,total_time_sec,final_val_loss,final_test_loss,accuracy,precision,attack_recall,f1,fpr,tn,fp,fn,tp
-e4_non_iid_tls_fedavg_seed42,fedavg,42,10,4,True,9.8783,0.0549,0.042435,0.9902,0.9987789987789988,0.9816,0.9901149889045794,0.0012,2497,3,46,2454
+e4_non_iid_tls_fedavg_seed42,fedavg,42,10,4,True,10.4311,0.054901,0.042436,0.9902,0.9987789987789988,0.9816,0.9901149889045794,0.0012,2497,3,46,2454

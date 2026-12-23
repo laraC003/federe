@@ -100,7 +100,7 @@ def apply_label_flipping(
     seed: int,
     client_id: int,
 ) -> Tuple[np.ndarray, int]:
-    """Flip Attack (1) -> Benign (0) labels ONLY when ``client_id == 1`` and ``poison_rate > 0``.
+    """Flip Attack (1) -> Benign (0) labels on this client's local training data when ``poison_rate > 0``.
 
     Validation and test datasets are server-only and are never loaded or modified by clients.
     """
@@ -108,14 +108,6 @@ def apply_label_flipping(
         raise ValueError(f"--poison-rate must be within [0.0, 1.0], got {poison_rate}")
     y_out = np.array(y, dtype=np.float32, copy=True)
     if poison_rate == 0.0:
-        return y_out, 0
-
-    if client_id != 1:
-        print(
-            f"[Client {client_id}] Ignoring --poison-rate={poison_rate:.2f}: "
-            "label flipping is strictly restricted to client_id == 1.",
-            flush=True,
-        )
         return y_out, 0
 
     attack_indices = np.where(y_out.astype(np.int64) == 1)[0]
@@ -322,7 +314,7 @@ def main() -> None:
         client_id=args.client_id,
         input_dim=int(cfg["model"].get("input_dim", 39)),
     )
-    effective_poison_rate = args.poison_rate if args.client_id == 1 else 0.0
+    effective_poison_rate = float(args.poison_rate)
     y_train, num_flipped = apply_label_flipping(
         y_train,
         poison_rate=effective_poison_rate,

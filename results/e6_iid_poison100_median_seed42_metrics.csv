@@ -1,2 +1,2 @@
 experiment,strategy,seed,rounds,num_clients,tls,total_time_sec,final_val_loss,final_test_loss,accuracy,precision,attack_recall,f1,fpr,tn,fp,fn,tp
-e6_iid_poison100_median_seed42,median,42,10,4,True,10.3363,0.056355,0.042289,0.9906,0.9995926680244399,0.9816,0.9905146316851665,0.0004,2499,1,46,2454
+e6_iid_poison100_median_seed42,median,42,10,4,True,9.574,0.056355,0.042289,0.9906,0.9995926680244399,0.9816,0.9905146316851665,0.0004,2499,1,46,2454

@@ -4,7 +4,33 @@ Bu rehber, proje savunmasında **`C:\Users\murat\Desktop\federe`** klasöründe 
 
 ---
 
-## 0. Savunma Başlamadan Hemen Önce (Hazırlık — 10 Saniye)
+## 0. Hızlı Kısayol Kullanımı (`deneyler.ps1` — Tek Kelimeyle Çalıştırma!)
+
+Uzun komutları tek tek yazmak yerine PowerShell'de klasöre girip kısayol dosyasını **bir kez** yüklemeniz yeterlidir:
+```powershell
+cd C:\Users\murat\Desktop\federe
+. .\deneyler.ps1
+```
+*(Başındaki **nokta + boşluk** `. .\deneyler.ps1` kısayolları terminale tanımlar. Hoca tur sayısını, portu veya zehirleme oranını değiştirmenizi isterse `deneyler.ps1` dosyasının en üstündeki `$VARSAYILAN_TUR`, `$VARSAYILAN_ZEHIR_ORANI` vb. değişkenleri düzenleyip tekrar `. .\deneyler.ps1` yazmanız veya `deney_E5 -PoisonRate 0.6 -Rounds 5` şeklinde parametre vermeniz yeterlidir!)*
+
+| Yazacağınız Kısa Komut | Yaptığı İş |
+|---|---|
+| `wireshark_canli` | Wireshark'ı `Port 8080` canlı dinlemede ve filtreli başlatır |
+| `pcap_E2` / `pcap_E3` | Hazır E2 (şifresiz) veya E3 (`TLSv1.3`) `.pcapng` dosyasını çözümlenmiş açar |
+| `deney_hazirlik` | Veri SHA-256 doğrulama + Sertifika/Anahtar üretimi |
+| `deney_E1` | E1 Merkezi Eğitim |
+| `deney_E2` | E2 Şifresiz Federe Öğrenme (`Port 8080`) |
+| `deney_E3` | E3 TLS 1.3 + ECDSA Auth Federe Öğrenme (`Port 8080`) |
+| `deney_guvenlik` | Zorunlu 3 Güvenlik Testi (Otomatik) |
+| `saldiri_sunucu_sahte` / `saldiri_istemci_test` | `Port 8080`'de sahte sertifikalı sunucu kurma ve reddedilme testi |
+| `saldiri_sunucu_gercek` / `saldiri_kayitsiz_c5` / `saldiri_yanlis_anahtar` | `Port 8080`'de kayıtsız 5. istemci ve yanlış özel anahtar reddi testi |
+| `deney_E4` | E4 Non-IID Dengesiz Veri Dağılımı (`Port 8080`) |
+| `deney_E5` | E5 Etiket Zehirleme Saldırısı - FedAvg (`Port 8080`) |
+| `deney_E6` | E6 Coordinate-wise Median Savunması (`Port 8080`) |
+
+---
+
+## 0.1. Savunma Başlamadan Hemen Önce (Manuel Uzun Komut Karşılıkları)
 
 1. **PowerShell** açın ve proje klasörüne girin:
    ```powershell
