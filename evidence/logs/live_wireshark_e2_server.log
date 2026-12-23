@@ -1,0 +1,20 @@
+[Server] Starting Flower 1.44.0 gRPC server at 127.0.0.1:8442 | rounds=2, clients=4, seed=42, strategy=fedavg, tls=False, output_prefix=live_wireshark_e2
+[Server] Round 00/02 | val_loss=0.696639 val_f1=0.6665 | test_loss=0.696433 acc=0.4998 prec=0.4999 recall=0.9996 f1=0.6665 fpr=1.0000 | t=0.16s
+[Server] Round 01/02 | val_loss=0.079572 val_f1=0.9830 | test_loss=0.064291 acc=0.9870 prec=0.9943 recall=0.9796 f1=0.9869 fpr=0.0056 | t=8.06s
+[Server] Round 02/02 | val_loss=0.062169 val_f1=0.9856 | test_loss=0.047175 acc=0.9890 prec=0.9972 recall=0.9808 f1=0.9889 fpr=0.0028 | t=8.31s
+
+=== Federated Server Final Test Summary ===
+Experiment          : live_wireshark_e2
+Total FL Time       : 8.33 s
+Test Loss           : 0.047175
+Accuracy            : 0.989000
+Precision           : 0.997153
+Attack Recall (TPR) : 0.980800
+F1-score            : 0.988909
+FPR                 : 0.002800
+Confusion Matrix    : TN=2493, FP=7, FN=48, TP=2452
+Saved model weights : C:\Users\murat\Desktop\federe\results\live_wireshark_e2_model.pt
+Saved rounds CSV    : C:\Users\murat\Desktop\federe\results\live_wireshark_e2_rounds.csv
+Saved metrics JSON  : C:\Users\murat\Desktop\federe\results\live_wireshark_e2_metrics.json
+Saved metrics CSV   : C:\Users\murat\Desktop\federe\results\live_wireshark_e2_metrics.csv
+Saved CM image      : C:\Users\murat\Desktop\federe\results\live_wireshark_e2_confusion_matrix.png

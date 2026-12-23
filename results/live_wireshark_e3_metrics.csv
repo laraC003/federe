@@ -1,0 +1,2 @@
+experiment,strategy,seed,rounds,num_clients,tls,total_time_sec,final_val_loss,final_test_loss,accuracy,precision,attack_recall,f1,fpr,tn,fp,fn,tp
+live_wireshark_e3,fedavg,42,2,4,True,7.5705,0.062169,0.047175,0.989,0.9971533143554291,0.9808,0.9889090542448075,0.0028,2493,7,48,2452

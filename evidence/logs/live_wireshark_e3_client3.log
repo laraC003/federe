@@ -1,0 +1,5 @@
+[Client 3] Loaded iid seed=42 | N=10000 (Benign=5000, Attack=5000, flipped=0) | connecting to 127.0.0.1:8443 (tls=True)
+[Client 3] TLS+Auth enabled | ca=ca.crt | key=client3.key | claimed_pub_fp=SHA256:5f35c6c00babda70a82163c7
+[Client 3] Round 01 | samples=10000 | local_epochs=1 | train_loss=0.332997 | poison_rate=0.00
+[Client 3] Round 02 | samples=10000 | local_epochs=1 | train_loss=0.058786 | poison_rate=0.00
+[Client 3] Finished cleanly.

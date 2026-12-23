@@ -1,5 +1,5 @@
-[Client 2] Loaded iid seed=42 | N=10000 (Benign=5000, Attack=5000, flipped=0) | connecting to 127.0.0.1:8101 (tls=True)
-[Client 2] TLS+Auth enabled | ca=ca.crt | key=client2.key | claimed_pub_fp=SHA256:6965e772152822b7c3dca88c
+[Client 2] Loaded iid seed=42 | N=10000 (Benign=5000, Attack=5000, flipped=0) | connecting to 127.0.0.1:8080 (tls=True)
+[Client 2] TLS+Auth enabled | ca=ca.crt | key=client2.key | claimed_pub_fp=SHA256:fb6dcc05b3732763a7df4e74
 [Client 2] Round 01 | samples=10000 | local_epochs=1 | train_loss=0.330031 | poison_rate=0.00
 [Client 2] Round 02 | samples=10000 | local_epochs=1 | train_loss=0.054855 | poison_rate=0.00
 [Client 2] Round 03 | samples=10000 | local_epochs=1 | train_loss=0.049149 | poison_rate=0.00

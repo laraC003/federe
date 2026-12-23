@@ -1,0 +1,58 @@
+[93mWARNING [0m:   DEPRECATED FEATURE: flwr.server.start_server() is deprecated.
+	Instead, use the `flower-superlink` CLI command to start a SuperLink as shown below:
+
+		$ flower-superlink --insecure
+
+	To view usage and all available options, run:
+
+		$ flower-superlink --help
+
+	Using `start_server()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[92mINFO [0m:      Starting Flower server, config: num_rounds=2, no round_timeout
+[92mINFO [0m:      Flower ECE: gRPC server running (2 rounds), SSL is disabled
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+[92mINFO [0m:      initial parameters (loss, other metrics): 0.6964331238746643, {'accuracy': 0.4998, 'precision': 0.4998999799959992, 'attack_recall': 0.9996, 'f1': 0.6664888651820243, 'fpr': 1.0, 'val_loss': 0.6966392538070679, 'val_f1': 0.6664888651820243}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (1, 0.0642908264696598, {'accuracy': 0.987, 'precision': 0.9943158749492489, 'attack_recall': 0.9796, 'f1': 0.9869030828128148, 'fpr': 0.0056, 'val_loss': 0.079572118806839, 'val_f1': 0.98300283286119}, 7.851659899999504)
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (2, 0.04717482119202614, {'accuracy': 0.989, 'precision': 0.9971533143554291, 'attack_recall': 0.9808, 'f1': 0.9889090542448075, 'fpr': 0.0028, 'val_loss': 0.06216899280548096, 'val_f1': 0.9856071356172715}, 8.104171499999211)
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 2 round(s) in 8.10s
+[92mINFO [0m:      	History (loss, centralized):
+[92mINFO [0m:      		round 0: 0.6964331238746643
+[92mINFO [0m:      		round 1: 0.0642908264696598
+[92mINFO [0m:      		round 2: 0.04717482119202614
+[92mINFO [0m:      	History (metrics, distributed, fit):
+[92mINFO [0m:      	{'train_loss': [(1, 0.33286628158688547), (2, 0.05706876475252211)]}
+[92mINFO [0m:      	History (metrics, centralized):
+[92mINFO [0m:      	{'accuracy': [(0, 0.4998), (1, 0.987), (2, 0.989)],
+[92mINFO [0m:      	 'attack_recall': [(0, 0.9996), (1, 0.9796), (2, 0.9808)],
+[92mINFO [0m:      	 'f1': [(0, 0.6664888651820243),
+[92mINFO [0m:      	        (1, 0.9869030828128148),
+[92mINFO [0m:      	        (2, 0.9889090542448075)],
+[92mINFO [0m:      	 'fpr': [(0, 1.0), (1, 0.0056), (2, 0.0028)],
+[92mINFO [0m:      	 'precision': [(0, 0.4998999799959992),
+[92mINFO [0m:      	               (1, 0.9943158749492489),
+[92mINFO [0m:      	               (2, 0.9971533143554291)],
+[92mINFO [0m:      	 'val_f1': [(0, 0.6664888651820243),
+[92mINFO [0m:      	            (1, 0.98300283286119),
+[92mINFO [0m:      	            (2, 0.9856071356172715)],
+[92mINFO [0m:      	 'val_loss': [(0, 0.6966392538070679),
+[92mINFO [0m:      	              (1, 0.079572118806839),
+[92mINFO [0m:      	              (2, 0.06216899280548096)]}
+[92mINFO [0m:      
