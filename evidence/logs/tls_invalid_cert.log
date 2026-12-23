@@ -1,4 +1,4 @@
-=== PHASE 3 SECURITY TEST 1: TLS INVALID / UNTRUSTED SERVER CERTIFICATE (2026-12-19T13:03:32Z) ===
+=== PHASE 3 SECURITY TEST 1: TLS INVALID / UNTRUSTED SERVER CERTIFICATE (2026-12-23T13:35:26Z) ===
 Objective : Verify that client strictly validates server TLS certificate against
             certs_and_keys/ca.crt and REJECTS an untrusted server certificate.
 Server    : 127.0.0.1:8081 using certs_and_keys/untrusted_server.crt (Rogue CA)
@@ -25,10 +25,10 @@ Client    : client1 trusting ONLY certs_and_keys/ca.crt (certificate verificatio
             entirely in future versions of Flower.
         
 Traceback (most recent call last):
-  File "C:\Users\asus\Desktop\fl-ids-security-project\src\fl_client.py", line 396, in <module>
+  File "C:\Users\asus\Desktop\fl-ids-security-project\src\fl_client.py", line 414, in <module>
     main()
     ~~~~^^
-  File "C:\Users\asus\Desktop\fl-ids-security-project\src\fl_client.py", line 375, in main
+  File "C:\Users\asus\Desktop\fl-ids-security-project\src\fl_client.py", line 393, in main
     fl.client.start_client(
     ~~~~~~~~~~~~~~~~~~~~~~^
         server_address=args.server_address,
@@ -68,7 +68,7 @@ RESULT: PASS — Untrusted server certificate strictly REJECTED during TLS hands
 --- Server STDOUT ---
 [Server] Starting Flower 1.44.0 gRPC server at 127.0.0.1:8081 | rounds=1, clients=1, seed=42, strategy=fedavg, tls=True, output_prefix=sec_test_invalid_cert
 [Server] Secure gRPC TLS 1.2/1.3 + ECDSA Client Auth listening on 127.0.0.1:8081 (authorized_keys=C:\Users\asus\Desktop\fl-ids-security-project\certs_and_keys\authorized_keys.txt)
-[Server] Round 00/01 | val_loss=0.696639 val_f1=0.6665 | test_loss=0.696433 acc=0.4998 prec=0.4999 recall=0.9996 f1=0.6665 fpr=1.0000 | t=0.18s
+[Server] Round 00/01 | val_loss=0.696639 val_f1=0.6665 | test_loss=0.696433 acc=0.4998 prec=0.4999 recall=0.9996 f1=0.6665 fpr=1.0000 | t=0.22s
 --- Server STDERR (tail) ---
 [92mINFO [0m:      [INIT]
 [92mINFO [0m:      Using initial global parameters provided by strategy
