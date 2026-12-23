@@ -1,2 +1,0 @@
-experiment,strategy,seed,rounds,num_clients,tls,total_time_sec,final_val_loss,final_test_loss,accuracy,precision,attack_recall,f1,fpr,tn,fp,fn,tp
-demo_e2,fedavg,42,10,4,False,7.2635,0.055145,0.042528,0.9904,0.999185667752443,0.9816,0.9903147699757869,0.0008,2498,2,46,2454
