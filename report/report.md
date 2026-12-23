@@ -154,6 +154,12 @@ Her deney tohumu (`42, 43, 44`) için 40.000 eğitim kaydı çakışmasız biçi
   - **E2 (Şifresiz):** İstemci başına `~200 KB` gönderilen (`C→S`) + `~199 KB` alınan (`S→C`); 4 istemci toplam **`1,60 MB` (`1.602.207 B`, `606` TCP:8080 paketi; `788,5 KB` C→S + `786,7 KB` S→C TCP yükü; HTTP/2+Protobuf çerçeveleme eki `~%5,3`)**.
   - **E3 (TLS 1.3 + ECDSA Auth):** İstemci başına `~202 KB` gönderilen + `~203 KB` alınan; 4 istemci toplam **`1,62 MB` (`~+24 KB` / `+%1,5` toplam ek yük**: TLS 1.3 el sıkışması, X.509 sertifikası, 16 baytlık Poly1305 AEAD etiketleri ve ECDSA P-384 kimlik üstbilgileri).
 
+| Ölçüm Grubu | Protokol & Güvenlik | TCP:8080 Çerçeve | Gönderilen (C→S) / Alınan (S→C) | Toplam Trafik | Çalışma Süresi | Ölçüm Yöntemi |
+|---|---|---:|---|---:|---:|---|
+| **E1 Merkezi** | Yerel süreç (ağ yok) | 0 | 0 / 0 | 0 B | `4.62 s` | `time.perf_counter()` |
+| **E2 Şifresiz** | HTTP/2 + gRPC/Protobuf (açık) | `606` (`184` HTTP2, `84` gRPC) | `~200 KB` / `~199 KB` (istemci başı) | `1,60 MB` (`1.602 KB`) | `12.09 s` | `tshark -z conv,tcp` + `Decode As → HTTP2` |
+| **E3–E6 TLS+Auth** | TLS 1.3 (`CHACHA20_POLY1305`) + ECDSA P-384 | `511` (`4` CH/SH, `233` TLSv1.3) | `~202 KB` / `~203 KB` (istemci başı) | `1,62 MB` (`~+1,5%`) | `9.48–11.54 s` | `tshark -z conv,tcp` + `Decode As → TLS` |
+
 ### 5.2. Sertifika, İstemci Kimlik Doğrulama Logları ve Anahtar Yönetimi (`evidence/logs/`)
 
 - **Anahtar Saklama ve Yetkili Liste Koruması:** Özel anahtarlar (`ca.key`, `server.key`, `client1..4.key`) hiçbir zaman kaynak koda gömülmemiş, `certs_and_keys/` altında yalıtılmış ve `.gitignore` + `scripts/check_submission.py` ile teslim arşivinden kesin olarak dışlanmıştır (üretim ortamında HSM/KMS ve `0600` dosya izni kullanılır). Yalnızca açık anahtarları tutan `authorized_keys.txt` sunucu tarafında yalnızca yönetici yazma izniyle korunmalı (üretimde imzalı PKI kaydı), canlı `mtime` kontrolüyle anlık anahtar iptali sağlamalıdır.
@@ -207,22 +213,30 @@ Tüm güvenlik testleri `scripts/run_security_tests.py` ile gerçek soketler üz
 
 *Şekil 4: E1'den E6'ya kadar tüm deney koşullarının Accuracy, Attack Recall ve F1-score bakımından genel özeti.*
 
-### 6.3. Karışıklık Matrisi (Confusion Matrix) İncelemesi (`seed=42`)
+### 6.3. Tüm Deneyler İçin Karışıklık Matrisi (Confusion Matrix) Tablosu (Test = 5.000)
 
-| Deney (`seed=42`, Test = 5.000) | TN (Doğru Normal) | FP (Yanlış Alarm) | FN (Kaçırılan Saldırı) | TP (Yakalanan Saldırı) |
-|---|---:|---:|---:|---:|
-| **E1 Merkezi** | 2.498 | 2 | 45 | 2.455 |
-| **E3 IID Clean (TLS+Auth, FedAvg)** | 2.498 | 2 | 46 | 2.454 |
-| **E4 Non-IID Clean (TLS+Auth, FedAvg)** | 2.497 | 3 | 46 | 2.454 |
-| **E5-100% Poison (FedAvg)** | 2.500 | 0 | 48 | 2.452 |
-| **E6-100% Poison (Coordinate-wise Median)** | 2.499 | 1 | 46 | 2.454 |
+| Deney | `seed=42` TN | `seed=42` FP | `seed=42` FN | `seed=42` TP | 3-Tohum Ort. (TN / FP / FN / TP) |
+|---|---:|---:|---:|---:|---|
+| **E1 Merkezi** | 2.498 | 2 | 45 | 2.455 | `2498.0 / 2.0 / 45.0 / 2455.0` (n=1) |
+| **E2 IID Şifresiz (FedAvg)** | 2.498 | 2 | 46 | 2.454 | `2498.0 / 2.0 / 46.0 / 2454.0` (n=1) |
+| **E3 IID Clean (TLS+Auth, FedAvg)** | 2.498 | 2 | 46 | 2.454 | `2497.3 / 2.7 / 46.0 / 2454.0` |
+| **E4 Non-IID Clean (TLS+Auth, FedAvg)** | 2.497 | 3 | 46 | 2.454 | `2496.7 / 3.3 / 46.0 / 2454.0` |
+| **E5-30% Poison (FedAvg)** | 2.499 | 1 | 47 | 2.453 | `2498.7 / 1.3 / 46.7 / 2453.3` |
+| **E5-60% Poison (FedAvg)** | 2.500 | 0 | 48 | 2.452 | `2499.0 / 1.0 / 48.0 / 2452.0` |
+| **E5-100% Poison (FedAvg)** | 2.500 | 0 | 48 | 2.452 | `2500.0 / 0.0 / 48.0 / 2452.0` |
+| **E6-0% Clean (Coordinate-wise Median)** | 2.497 | 3 | 46 | 2.454 | `2497.0 / 3.0 / 46.0 / 2454.0` |
+| **E6-30% Poison (Coordinate-wise Median)** | 2.499 | 1 | 46 | 2.454 | `2497.7 / 2.3 / 46.0 / 2454.0` |
+| **E6-60% Poison (Coordinate-wise Median)** | 2.499 | 1 | 46 | 2.454 | `2497.7 / 2.3 / 46.0 / 2454.0` |
+| **E6-100% Poison (Coordinate-wise Median)** | 2.499 | 1 | 46 | 2.454 | `2497.7 / 2.3 / 46.0 / 2454.0` |
 
 ![E1 Karışıklık Matrisi](../results/e1_confusion_matrix.png)
+![E2 Karışıklık Matrisi](../results/e2_iid_unencrypted_confusion_matrix.png)
 ![E3 Karışıklık Matrisi](../results/e3_iid_tls_fedavg_seed42_confusion_matrix.png)
+![E4 Karışıklık Matrisi](../results/e4_non_iid_tls_fedavg_seed42_confusion_matrix.png)
 ![E5-100% Karışıklık Matrisi](../results/e5_iid_poison100_fedavg_seed42_confusion_matrix.png)
 ![E6-100% Karışıklık Matrisi](../results/e6_iid_poison100_median_seed42_confusion_matrix.png)
 
-*Şekil 5: E1 (Merkezi), E3 (Temiz IID TLS+Auth), E5-100% (Zehirli FedAvg) ve E6-100% (Coordinate-wise Median savunmalı) deneylerinin test karışıklık matrisleri (`seed=42`).*
+*Şekil 5: E1 (Merkezi), E2 (IID Şifresiz), E3 (Temiz IID TLS+Auth), E4 (Non-IID TLS+Auth), E5-100% (Zehirli FedAvg) ve E6-100% (Coordinate-wise Median savunmalı) deneylerinin test karışıklık matrisleri (`seed=42`).*
 
 ---
 
@@ -275,3 +289,4 @@ Bu projenin geliştirilmesi sürecinde kod iskeleti oluşturma, hata ayıklama (
 3. D. J. Beutel et al., *"Flower: A Friendly Federated Learning Research Framework,"* arXiv:2007.14390, 2020 (Flower v1.44.0).
 4. D. Yin, Y. Chen, R. Kannan, P. Bartlett, *"Byzantine-Robust Distributed Learning: Towards Optimal Statistical Rates,"* **ICML**, 2018.
 5. E. Rescorla, *"The Transport Layer Security (TLS) Protocol Version 1.3,"* **IETF RFC 8446**, 2018.
+6. Flower Labs, *"Flower Documentation: Enable TLS Connections, Authenticate SuperNodes, and Network Communication,"* https://flower.ai/docs/framework/ (Flower v1.44.0).
